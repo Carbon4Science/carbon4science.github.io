@@ -1,0 +1,129 @@
+{
+  "model": "ORB",
+  "structure": "naphthalene_295K_Sharma_S",
+  "temperature_K": 295,
+  "timestep_fs": 1.0,
+  "equilibration_ps": 0.0,
+  "production_ps": 1.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "seed_results": [
+    {
+      "seed": 42,
+      "equilibration_seconds": 0.010204,
+      "production_seconds": 10.257092,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/ORB/naphthalene_295K_Sharma_S/seed-42.traj",
+      "carbon": {
+        "start_time": "2026-08-10T21:03:49.477215",
+        "end_time": "2026-08-10T21:03:59.901068",
+        "duration_seconds": 10.423853874206543,
+        "energy_wh": 0.5308014084488796,
+        "emissions_g_co2": 0.22854557003160875,
+        "gpu_energy_wh": 0.4464614682806456,
+        "cpu_energy_wh": 0.05576439274617145,
+        "ram_energy_wh": 0.0285755474220625,
+        "peak_gpu_memory_mb": 140.1,
+        "peak_cpu_memory_mb": 1943.9,
+        "project_name": "ORB_dynamat_naphthalene_295K_Sharma_S_seed42",
+        "model_name": "ORB",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "equilibration_seconds": 0.01002,
+      "production_seconds": 10.259267,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/ORB/naphthalene_295K_Sharma_S/seed-43.traj",
+      "carbon": {
+        "start_time": "2026-08-10T21:03:59.940980",
+        "end_time": "2026-08-10T21:04:10.362592",
+        "duration_seconds": 10.421612024307251,
+        "energy_wh": 0.533636897392508,
+        "emissions_g_co2": 0.22976643799959998,
+        "gpu_energy_wh": 0.4494636929042173,
+        "cpu_energy_wh": 0.0555918354354297,
+        "ram_energy_wh": 0.028581369052860992,
+        "peak_gpu_memory_mb": 140.1,
+        "peak_cpu_memory_mb": 1943.9,
+        "project_name": "ORB_dynamat_naphthalene_295K_Sharma_S_seed43",
+        "model_name": "ORB",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "equilibration_seconds": 0.010235,
+      "production_seconds": 10.430858,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/ORB/naphthalene_295K_Sharma_S/seed-44.traj",
+      "carbon": {
+        "start_time": "2026-08-10T21:04:10.404012",
+        "end_time": "2026-08-10T21:04:21.003131",
+        "duration_seconds": 10.599119424819946,
+        "energy_wh": 0.5345138791384466,
+        "emissions_g_co2": 0.23014403739900358,
+        "gpu_energy_wh": 0.44942369287248596,
+        "cpu_energy_wh": 0.056031535224514185,
+        "ram_energy_wh": 0.029058651041446462,
+        "peak_gpu_memory_mb": 140.1,
+        "peak_cpu_memory_mb": 1943.9,
+        "project_name": "ORB_dynamat_naphthalene_295K_Sharma_S_seed44",
+        "model_name": "ORB",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    }
+  ],
+  "carbon_mean_over_seeds": {
+    "duration_seconds": 10.481528,
+    "duration_seconds_std": 0.083154,
+    "energy_wh": 0.532984,
+    "energy_wh_std": 0.001584,
+    "emissions_g_co2": 0.229485,
+    "emissions_g_co2_std": 0.000682,
+    "gpu_energy_wh": 0.44845,
+    "gpu_energy_wh_std": 0.001406,
+    "cpu_energy_wh": 0.055796,
+    "cpu_energy_wh_std": 0.000181,
+    "ram_energy_wh": 0.028739,
+    "ram_energy_wh_std": 0.000226,
+    "peak_gpu_memory_mb": 140.1,
+    "peak_gpu_memory_mb_std": 0.0,
+    "peak_cpu_memory_mb": 1943.9,
+    "peak_cpu_memory_mb_std": 0.0
+  }
+}

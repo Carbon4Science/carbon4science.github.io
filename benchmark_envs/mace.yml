@@ -1,0 +1,15 @@
+name: mace
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # Legacy 2.4.1+cu121 predates sm_120 support.
+      # setup_envs.sh installs the +cu128 wheel first from PyTorch's index.
+      - torch==2.8.0
+      - numpy<2
+      - mace-torch==0.3.15
+      - ase==3.27.0
+      - codecarbon==3.2.3

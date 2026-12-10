@@ -1,0 +1,129 @@
+{
+  "model": "SevenNet",
+  "structure": "bulkCuAu_500K-Artrith_VASP",
+  "temperature_K": 500,
+  "timestep_fs": 1.0,
+  "equilibration_ps": 0.0,
+  "production_ps": 1.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "seed_results": [
+    {
+      "seed": 42,
+      "equilibration_seconds": 0.042432,
+      "production_seconds": 39.74622,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/SevenNet/bulkCuAu_500K-Artrith_VASP/seed-42.traj",
+      "carbon": {
+        "start_time": "2026-08-11T00:45:41.441222",
+        "end_time": "2026-08-11T00:46:21.349996",
+        "duration_seconds": 39.90877389907837,
+        "energy_wh": 2.7583861812832557,
+        "emissions_g_co2": 1.1876700629165875,
+        "gpu_energy_wh": 2.587101236345646,
+        "cpu_energy_wh": 0.06129225836517712,
+        "ram_energy_wh": 0.10999268657243294,
+        "peak_gpu_memory_mb": 1382.0,
+        "peak_cpu_memory_mb": 1811.9,
+        "project_name": "SevenNet_dynamat_bulkCuAu_500K-Artrith_VASP_seed42",
+        "model_name": "SevenNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "equilibration_seconds": 0.039947,
+      "production_seconds": 39.624829,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/SevenNet/bulkCuAu_500K-Artrith_VASP/seed-43.traj",
+      "carbon": {
+        "start_time": "2026-08-11T00:46:21.426002",
+        "end_time": "2026-08-11T00:47:01.219513",
+        "duration_seconds": 39.79351091384888,
+        "energy_wh": 2.7669204454048506,
+        "emissions_g_co2": 1.1913446354166304,
+        "gpu_energy_wh": 2.596044854611179,
+        "cpu_energy_wh": 0.06120945097106317,
+        "ram_energy_wh": 0.10966613982260848,
+        "peak_gpu_memory_mb": 1382.1,
+        "peak_cpu_memory_mb": 1812.7,
+        "project_name": "SevenNet_dynamat_bulkCuAu_500K-Artrith_VASP_seed43",
+        "model_name": "SevenNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "equilibration_seconds": 0.039824,
+      "production_seconds": 39.791499,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/SevenNet/bulkCuAu_500K-Artrith_VASP/seed-44.traj",
+      "carbon": {
+        "start_time": "2026-08-11T00:47:01.294307",
+        "end_time": "2026-08-11T00:47:41.252362",
+        "duration_seconds": 39.95805501937866,
+        "energy_wh": 2.749571885098811,
+        "emissions_g_co2": 1.18387491785134,
+        "gpu_energy_wh": 2.5629839948297928,
+        "cpu_energy_wh": 0.07647221632432777,
+        "ram_energy_wh": 0.11011567394469036,
+        "peak_gpu_memory_mb": 1382.1,
+        "peak_cpu_memory_mb": 1813.4,
+        "project_name": "SevenNet_dynamat_bulkCuAu_500K-Artrith_VASP_seed44",
+        "model_name": "SevenNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    }
+  ],
+  "carbon_mean_over_seeds": {
+    "duration_seconds": 39.88678,
+    "duration_seconds_std": 0.068952,
+    "energy_wh": 2.758293,
+    "energy_wh_std": 0.007083,
+    "emissions_g_co2": 1.18763,
+    "emissions_g_co2_std": 0.00305,
+    "gpu_energy_wh": 2.582043,
+    "gpu_energy_wh_std": 0.013963,
+    "cpu_energy_wh": 0.066325,
+    "cpu_energy_wh_std": 0.007175,
+    "ram_energy_wh": 0.109925,
+    "ram_energy_wh_std": 0.00019,
+    "peak_gpu_memory_mb": 1382.066667,
+    "peak_gpu_memory_mb_std": 0.04714,
+    "peak_cpu_memory_mb": 1812.666667,
+    "peak_cpu_memory_mb_std": 0.612826
+  }
+}

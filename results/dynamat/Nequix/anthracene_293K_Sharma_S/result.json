@@ -1,0 +1,129 @@
+{
+  "model": "Nequix",
+  "structure": "anthracene_293K_Sharma_S",
+  "temperature_K": 293,
+  "timestep_fs": 1.0,
+  "equilibration_ps": 0.0,
+  "production_ps": 1.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "seed_results": [
+    {
+      "seed": 42,
+      "equilibration_seconds": 8.2928,
+      "production_seconds": 11.176608,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/Nequix/anthracene_293K_Sharma_S/seed-42.traj",
+      "carbon": {
+        "start_time": "2026-08-11T01:11:59.861912",
+        "end_time": "2026-08-11T01:12:11.249405",
+        "duration_seconds": 11.387493133544922,
+        "energy_wh": 0.37962457977991354,
+        "emissions_g_co2": 0.16345381644209805,
+        "gpu_energy_wh": 0.33273082173934654,
+        "cpu_energy_wh": 0.01574364131017616,
+        "ram_energy_wh": 0.03115011673039084,
+        "peak_gpu_memory_mb": 0.0,
+        "peak_cpu_memory_mb": 3870.4,
+        "project_name": "Nequix_dynamat_anthracene_293K_Sharma_S_seed42",
+        "model_name": "Nequix",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "equilibration_seconds": 0.008128,
+      "production_seconds": 11.101216,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/Nequix/anthracene_293K_Sharma_S/seed-43.traj",
+      "carbon": {
+        "start_time": "2026-08-11T01:12:11.292897",
+        "end_time": "2026-08-11T01:12:22.595618",
+        "duration_seconds": 11.302720546722412,
+        "energy_wh": 0.37996721707851333,
+        "emissions_g_co2": 0.16360134475584426,
+        "gpu_energy_wh": 0.33316248875081556,
+        "cpu_energy_wh": 0.015882756988625065,
+        "ram_energy_wh": 0.030921971339072724,
+        "peak_gpu_memory_mb": 0.0,
+        "peak_cpu_memory_mb": 3870.4,
+        "project_name": "Nequix_dynamat_anthracene_293K_Sharma_S_seed43",
+        "model_name": "Nequix",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "equilibration_seconds": 0.010287,
+      "production_seconds": 11.120221,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/Nequix/anthracene_293K_Sharma_S/seed-44.traj",
+      "carbon": {
+        "start_time": "2026-08-11T01:12:22.638757",
+        "end_time": "2026-08-11T01:12:33.932879",
+        "duration_seconds": 11.294121265411377,
+        "energy_wh": 0.37755006212615094,
+        "emissions_g_co2": 0.16256059759947045,
+        "gpu_energy_wh": 0.33072526457900153,
+        "cpu_energy_wh": 0.01583906629721553,
+        "ram_energy_wh": 0.030985731249933857,
+        "peak_gpu_memory_mb": 0.0,
+        "peak_cpu_memory_mb": 3870.4,
+        "project_name": "Nequix_dynamat_anthracene_293K_Sharma_S_seed44",
+        "model_name": "Nequix",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    }
+  ],
+  "carbon_mean_over_seeds": {
+    "duration_seconds": 11.328112,
+    "duration_seconds_std": 0.042136,
+    "energy_wh": 0.379047,
+    "energy_wh_std": 0.001068,
+    "emissions_g_co2": 0.163205,
+    "emissions_g_co2_std": 0.00046,
+    "gpu_energy_wh": 0.332206,
+    "gpu_energy_wh_std": 0.001062,
+    "cpu_energy_wh": 0.015822,
+    "cpu_energy_wh_std": 5.8e-05,
+    "ram_energy_wh": 0.031019,
+    "ram_energy_wh_std": 9.6e-05,
+    "peak_gpu_memory_mb": 0.0,
+    "peak_gpu_memory_mb_std": 0.0,
+    "peak_cpu_memory_mb": 3870.4,
+    "peak_cpu_memory_mb_std": 0.0
+  }
+}

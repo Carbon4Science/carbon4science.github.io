@@ -1,0 +1,14 @@
+name: orb
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # Legacy 2.6.0+cu124 installs, but has no sm_120 kernels on Blackwell.
+      # setup_envs.sh installs the +cu128 wheel first from PyTorch's index.
+      - torch==2.8.0
+      - orb-models==0.5.5
+      - ase==3.27.0
+      - codecarbon==3.2.3

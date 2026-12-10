@@ -1,0 +1,129 @@
+{
+  "model": "CHGNet",
+  "structure": "bulkCuZrAl_1500K_A.Wadowski-J.Schmidt_VASP",
+  "temperature_K": 1500,
+  "timestep_fs": 1.0,
+  "equilibration_ps": 0.0,
+  "production_ps": 1.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "seed_results": [
+    {
+      "seed": 42,
+      "equilibration_seconds": 0.070467,
+      "production_seconds": 77.006508,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/CHGNet/bulkCuZrAl_1500K_A.Wadowski-J.Schmidt_VASP/seed-42.traj",
+      "carbon": {
+        "start_time": "2026-08-11T01:40:33.132937",
+        "end_time": "2026-08-11T01:41:50.306963",
+        "duration_seconds": 77.17402601242065,
+        "energy_wh": 2.5674980135841956,
+        "emissions_g_co2": 1.1054799172149063,
+        "gpu_energy_wh": 2.2352470659736667,
+        "cpu_energy_wh": 0.12040159146566741,
+        "ram_energy_wh": 0.21184935614486075,
+        "peak_gpu_memory_mb": 1690.9,
+        "peak_cpu_memory_mb": 1731.2,
+        "project_name": "CHGNet_dynamat_bulkCuZrAl_1500K_A.Wadowski-J.Schmidt_VASP_seed42",
+        "model_name": "CHGNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "equilibration_seconds": 0.125531,
+      "production_seconds": 77.606211,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/CHGNet/bulkCuZrAl_1500K_A.Wadowski-J.Schmidt_VASP/seed-43.traj",
+      "carbon": {
+        "start_time": "2026-08-11T01:41:50.467092",
+        "end_time": "2026-08-11T01:43:08.240971",
+        "duration_seconds": 77.7738790512085,
+        "energy_wh": 2.58362197245781,
+        "emissions_g_co2": 1.1124223618152418,
+        "gpu_energy_wh": 2.2460845746419267,
+        "cpu_energy_wh": 0.12323165097695438,
+        "ram_energy_wh": 0.21430574683892906,
+        "peak_gpu_memory_mb": 1697.3,
+        "peak_cpu_memory_mb": 1731.9,
+        "project_name": "CHGNet_dynamat_bulkCuZrAl_1500K_A.Wadowski-J.Schmidt_VASP_seed43",
+        "model_name": "CHGNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "equilibration_seconds": 0.072919,
+      "production_seconds": 78.402011,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/CHGNet/bulkCuZrAl_1500K_A.Wadowski-J.Schmidt_VASP/seed-44.traj",
+      "carbon": {
+        "start_time": "2026-08-11T01:43:08.349583",
+        "end_time": "2026-08-11T01:44:26.922904",
+        "duration_seconds": 78.5733208656311,
+        "energy_wh": 2.6046746299930015,
+        "emissions_g_co2": 1.1214869414121968,
+        "gpu_energy_wh": 2.264828478528713,
+        "cpu_energy_wh": 0.12355445882215557,
+        "ram_energy_wh": 0.21629169264213283,
+        "peak_gpu_memory_mb": 1697.0,
+        "peak_cpu_memory_mb": 1731.9,
+        "project_name": "CHGNet_dynamat_bulkCuZrAl_1500K_A.Wadowski-J.Schmidt_VASP_seed44",
+        "model_name": "CHGNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    }
+  ],
+  "carbon_mean_over_seeds": {
+    "duration_seconds": 77.840409,
+    "duration_seconds_std": 0.573193,
+    "energy_wh": 2.585265,
+    "energy_wh_std": 0.015222,
+    "emissions_g_co2": 1.11313,
+    "emissions_g_co2_std": 0.006554,
+    "gpu_energy_wh": 2.24872,
+    "gpu_energy_wh_std": 0.012219,
+    "cpu_energy_wh": 0.122396,
+    "cpu_energy_wh_std": 0.001416,
+    "ram_energy_wh": 0.214149,
+    "ram_energy_wh_std": 0.001817,
+    "peak_gpu_memory_mb": 1695.066667,
+    "peak_gpu_memory_mb_std": 2.948823,
+    "peak_cpu_memory_mb": 1731.666667,
+    "peak_cpu_memory_mb_std": 0.329983
+  }
+}

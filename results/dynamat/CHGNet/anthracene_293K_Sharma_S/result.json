@@ -1,0 +1,129 @@
+{
+  "model": "CHGNet",
+  "structure": "anthracene_293K_Sharma_S",
+  "temperature_K": 293,
+  "timestep_fs": 1.0,
+  "equilibration_ps": 0.0,
+  "production_ps": 1.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "seed_results": [
+    {
+      "seed": 42,
+      "equilibration_seconds": 0.047351,
+      "production_seconds": 39.836113,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/CHGNet/anthracene_293K_Sharma_S/seed-42.traj",
+      "carbon": {
+        "start_time": "2026-08-11T01:28:24.615900",
+        "end_time": "2026-08-11T01:29:04.623983",
+        "duration_seconds": 40.0080828666687,
+        "energy_wh": 1.3480573158510365,
+        "emissions_g_co2": 0.5804289943140333,
+        "gpu_energy_wh": 1.17553482931676,
+        "cpu_energy_wh": 0.06261429555898748,
+        "ram_energy_wh": 0.10990819097528907,
+        "peak_gpu_memory_mb": 794.8,
+        "peak_cpu_memory_mb": 1714.5,
+        "project_name": "CHGNet_dynamat_anthracene_293K_Sharma_S_seed42",
+        "model_name": "CHGNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "equilibration_seconds": 0.038087,
+      "production_seconds": 40.438615,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/CHGNet/anthracene_293K_Sharma_S/seed-43.traj",
+      "carbon": {
+        "start_time": "2026-08-11T01:29:04.697242",
+        "end_time": "2026-08-11T01:29:45.306732",
+        "duration_seconds": 40.609490633010864,
+        "energy_wh": 1.3661978624640483,
+        "emissions_g_co2": 0.5882397150475579,
+        "gpu_energy_wh": 1.192000398043902,
+        "cpu_energy_wh": 0.06228473483095535,
+        "ram_energy_wh": 0.11191272958919096,
+        "peak_gpu_memory_mb": 781.1,
+        "peak_cpu_memory_mb": 1714.5,
+        "project_name": "CHGNet_dynamat_anthracene_293K_Sharma_S_seed43",
+        "model_name": "CHGNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "equilibration_seconds": 0.037367,
+      "production_seconds": 40.345537,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/CHGNet/anthracene_293K_Sharma_S/seed-44.traj",
+      "carbon": {
+        "start_time": "2026-08-11T01:29:45.375760",
+        "end_time": "2026-08-11T01:30:25.893663",
+        "duration_seconds": 40.51790380477905,
+        "energy_wh": 1.3702213922540096,
+        "emissions_g_co2": 0.5899721141986323,
+        "gpu_energy_wh": 1.1861173377827328,
+        "cpu_energy_wh": 0.07258910097682994,
+        "ram_energy_wh": 0.11151495349444708,
+        "peak_gpu_memory_mb": 768.3,
+        "peak_cpu_memory_mb": 1714.5,
+        "project_name": "CHGNet_dynamat_anthracene_293K_Sharma_S_seed44",
+        "model_name": "CHGNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    }
+  ],
+  "carbon_mean_over_seeds": {
+    "duration_seconds": 40.378492,
+    "duration_seconds_std": 0.264574,
+    "energy_wh": 1.361492,
+    "energy_wh_std": 0.009641,
+    "emissions_g_co2": 0.586214,
+    "emissions_g_co2_std": 0.004151,
+    "gpu_energy_wh": 1.184551,
+    "gpu_energy_wh_std": 0.006813,
+    "cpu_energy_wh": 0.065829,
+    "cpu_energy_wh_std": 0.004782,
+    "ram_energy_wh": 0.111112,
+    "ram_energy_wh_std": 0.000867,
+    "peak_gpu_memory_mb": 781.4,
+    "peak_gpu_memory_mb_std": 10.820659,
+    "peak_cpu_memory_mb": 1714.5,
+    "peak_cpu_memory_mb_std": 0.0
+  }
+}

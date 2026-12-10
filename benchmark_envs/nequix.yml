@@ -1,0 +1,14 @@
+name: nequix
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # Linux Nequix installs jax[cuda12]. The oeq extra supplies the
+      # OpenEquivariance JAX kernel stack; its CUDA extension is compiled by
+      # benchmarks/setup_envs.sh after this base environment is installed.
+      - nequix[oeq]==0.4.3
+      - ase==3.27.0
+      - codecarbon==3.2.3

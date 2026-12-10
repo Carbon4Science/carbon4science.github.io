@@ -1,0 +1,26 @@
+name: dpa4
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # setup_envs.sh installs the +cu128 wheel first from PyTorch's index.
+      - torch==2.11.0
+      - ase==3.27.0
+      - h5py
+      - e3nn
+      # deepmd-kit itself is compiled with --no-deps so that its build does
+      # not replace the selected CUDA Torch; keep runtime deps explicit.
+      - array-api-compat
+      - dargs
+      - einops
+      - lmdb
+      - mendeleev
+      - ml-dtypes
+      - msgpack
+      - pyyaml
+      - vesin
+      - wcmatch
+      - codecarbon==3.2.3

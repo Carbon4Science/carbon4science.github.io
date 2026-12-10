@@ -1,31 +1,51 @@
-# MLIP benchmarks
+# MLIP (Machine Learning Interatomic Potentials)
 
-[261111 manuscript results, model scores and seed-level energy](MLIP/README.md#manuscript-results-261111)
+## Manuscript results (261111)
 
-## Earlier results
+1,000 MD steps at 1 fs per system, averaged over 17 DynaMat systems. Mean across seeds 42, 43 and 44. Hardware: RTX PRO 6000 Blackwell Server Edition (96 GB), Xeon 6740P. Energy includes GPU, CPU and RAM. CSV time is in seconds and recorded carbon is in g CO₂e. For manuscript carbon scenarios convert Wh at 0.45855 g CO₂e/Wh.
 
-# The Carbon Cost of Generative AI for Science
+[performance_mlip.csv](results/performance_mlip.csv) · [performance_mlip_per_job.csv](results/performance_mlip_per_job.csv)
 
-## Metrics for CPS
-|     Release       |     Model       |     Params    |     MSD score ↑    |     Energy per 1000 steps  (Wh) ↓    |     CO2 per 1000 steps  (g) ↓    |     ICER (old)   ↓    |     ICER (new) ↓    |
-|-------------------|-----------------|---------------|--------------------|------------------------|--------------------|-----------------------|---------------------|
-|     2023.   2     |     CHGNet      |     413K      |     0.343          |     0.8801             |     0.379          |     -                 |     -               |
-|     2023.   12    |     MACE        |     4.69M     |     0.637          |     2.1638             |     0.9316         |     1.70              |     0.12            |
-|     2024.   2     |     SevenNet    |     1.17M     |     0.714          |     1.5059             |     0.6484         |     0.66              |     -0.09           |
-|     2024.   10    |     ORB         |     25.2M     |     0.47           |     0.3595             |     0.1548         |     -1.60             |     -0.53           |
-|     2025.   2     |     eSEN        |     30.1M     |     0.797          |     8.0956             |     3.4857         |     6.19              |     0.60            |
-|     2025.   4     |     NequIP      |     9.6M      |     0.733          |     1.0533             |     0.4535         |     0.17              |     -0.25           |
-|     2025.   6     |     DPA3        |     4.81M     |     0.718          |     3.5721             |     1.538          |     2.80              |     0.29            |
-|     2025.   8     |     Nequix      |     708K      |     0.729          |     1.5915             |     0.6853         |     0.72              |     -0.07           |
+| Model | md score | Energy (Wh) | Time (s) |
+|---|---:|---:|---:|
+| CHGNet | 0.641 | 2.18 | 65.06 |
+| DPA4 | 0.765 | 14.25 | 129.40 |
+| eSEN | 0.746 | 18.72 | 183.75 |
+| MACE | 0.664 | 5.03 | 95.08 |
+| NequIP | 0.711 | 1.83 | 19.06 |
+| Nequix | 0.653 | 0.49 | 13.19 |
+| ORB | 0.697 | 0.52 | 10.36 |
+| SevenNet | 0.723 | 2.72 | 41.99 |
 
-## Metrics for MSD score
-|     Release       |     Model       |     Params    |     MSD score ↑    |     Energy per 1000 steps  (Wh) ↓    |     CO2 per 1000 steps  (g) ↓    |     ICER (old)   ↓    |     ICER (new) ↓    |
-|-------------------|-----------------|---------------|--------------------|------------------------|--------------------|-----------------------|---------------------|
-|     2023.   2     |     CHGNet      |     413K      |     0.047          |     0.8801             |     0.379          |     -                 |     -               |
-|     2023.   12    |     MACE        |     4.69M     |     0.095          |     2.1638             |     0.9316         |     10.42             |     0.08            |
-|     2024.   2     |     SevenNet    |     1.17M     |     0.531          |     1.5059             |     0.6484         |     0.50              |     -0.82           |
-|     2024.   10    |     ORB         |     25.2M     |     0.385          |     0.3595             |     0.1548         |     -0.60             |     -1.30           |
-|     2025.   2     |     eSEN        |     30.1M     |     0.72           |     8.0956             |     3.4857         |     4.18              |     -0.22           |
-|     2025.   4     |     NequIP      |     9.6M      |     0.361          |     1.0533             |     0.4535         |     0.21              |     -0.81           |
-|     2025.   6     |     DPA3        |     4.81M     |     0.508          |     3.5721             |     1.538          |     2.28              |     -0.43           |
-|     2025.   8     |     Nequix      |     708K      |     0.203          |     1.5915             |     0.6853         |     1.78              |     -0.38           |
+The MD score uses published accuracy data. The per-job CSV extrapolates each measured structure to one million steps and 50 atoms before averaging.
+
+## Checkpoints
+
+No custom checkpoint paths were supplied; the benchmark used these default
+model choices.
+
+| Label | Checkpoint or model identifier | Inference form |
+| --- | --- | --- |
+| eSEN | `facebook/OMAT24: esen_30m_mptrj.pt` | eSEN-30M-MPtrj |
+| ORB | `orb_mptraj_only_v2` | ORB MPtrj Only v2, direct force |
+| DPA4 | `dpa-4.0-pro-mptrj-21.88-32.10.pt` | DPA-4.0-Pro-MPtrj / SeZM |
+| NequIP | `NequIP-MP-L.nequip.pt2` | NequIP-MP-L, compiled model |
+| MACE | `mace_mp(model="medium")` | MACE-MP-0 medium |
+| SevenNet | `7net-l3i5` | SevenNet-l3i5 |
+| Nequix | `nequix-mp-1` | Nequix MP, JAX JIT + OpenEquivariance |
+| CHGNet | `CHGNet 0.3.0` | MPtrj-pretrained CHGNet |
+
+## Data and reproduction
+
+The eight model directories contain the calculator adapters used for the manuscript. The initial inputs are 17 CIF files in `benchmarks/dynamat/initial_structures/`. The runner measures the 1,000-step production segment with CodeCarbon in the model environment.
+
+- `results/` contains the manuscript seed-level CSVs. Use sample standard deviation across the three seed means for manuscript uncertainty.
+- `results/dynamat/` contains the original per-structure and per-model JSONs and the metric CSV exports. Their stored standard deviations use the population convention. Paths in the JSONs refer to the original experiment directory. New trajectory files are generated during a run.
+- `benchmark_envs/` contains the model environment specifications. The cluster scripts assume CUDA modules and a Miniconda installation. The measured workflow requires CodeCarbon in each model environment.
+- The DPA4 checkpoint must be supplied separately. Place it under `DPA4/` using the filename in the checkpoint table. For NequIP, prepare the compiled checkpoint using `benchmarks/setup_nequip_models.sh NequIP`.
+
+From the branch root in a prepared model environment, run a model and write its outputs to a new directory:
+
+```bash
+python -m benchmarks.dynamat.benchmark --model CHGNet --track-carbon --output-dir runs/CHGNet
+```

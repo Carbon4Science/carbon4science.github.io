@@ -1,0 +1,20 @@
+name: sevennet
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # Legacy 2.5.1+cu121 has no sm_120 kernels on this Blackwell server.
+      - --find-links https://data.pyg.org/whl/torch-2.8.0+cu128.html
+      # setup_envs.sh installs the +cu128 wheel first from PyTorch's index.
+      - torch==2.8.0
+      - torch-geometric==2.7.0
+      - torch-scatter==2.1.2+pt28cu128
+      - torch-sparse==0.6.18+pt28cu128
+      - torch-cluster==1.6.3+pt28cu128
+      - torch-spline-conv==1.2.2+pt28cu128
+      - sevenn==0.12.1
+      - ase==3.27.0
+      - codecarbon==3.2.3

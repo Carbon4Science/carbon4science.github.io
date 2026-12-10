@@ -1,0 +1,129 @@
+{
+  "model": "eSEN",
+  "structure": "naphthalene_295K_Sharma_S",
+  "temperature_K": 295,
+  "timestep_fs": 1.0,
+  "equilibration_ps": 0.0,
+  "production_ps": 1.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "seed_results": [
+    {
+      "seed": 42,
+      "equilibration_seconds": 0.255236,
+      "production_seconds": 250.115042,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/eSEN/naphthalene_295K_Sharma_S/seed-42.traj",
+      "carbon": {
+        "start_time": "2026-08-10T20:22:15.019767",
+        "end_time": "2026-08-10T20:26:25.302507",
+        "duration_seconds": 250.28273963928223,
+        "energy_wh": 27.7954998943263,
+        "emissions_g_co2": 11.967825003000392,
+        "gpu_energy_wh": 25.386333086828472,
+        "cpu_energy_wh": 1.7163664383424246,
+        "ram_energy_wh": 0.6928003691553992,
+        "peak_gpu_memory_mb": 14093.0,
+        "peak_cpu_memory_mb": 2170.6,
+        "project_name": "eSEN_dynamat_naphthalene_295K_Sharma_S_seed42",
+        "model_name": "eSEN",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "equilibration_seconds": 0.247712,
+      "production_seconds": 250.242703,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/eSEN/naphthalene_295K_Sharma_S/seed-43.traj",
+      "carbon": {
+        "start_time": "2026-08-10T20:26:25.609723",
+        "end_time": "2026-08-10T20:30:36.023762",
+        "duration_seconds": 250.4140386581421,
+        "energy_wh": 28.059082849656672,
+        "emissions_g_co2": 12.081315125328127,
+        "gpu_energy_wh": 25.4907898370611,
+        "cpu_energy_wh": 1.8754012673295066,
+        "ram_energy_wh": 0.6928917452660648,
+        "peak_gpu_memory_mb": 14163.4,
+        "peak_cpu_memory_mb": 2170.6,
+        "project_name": "eSEN_dynamat_naphthalene_295K_Sharma_S_seed43",
+        "model_name": "eSEN",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "equilibration_seconds": 0.247354,
+      "production_seconds": 250.106943,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/eSEN/naphthalene_295K_Sharma_S/seed-44.traj",
+      "carbon": {
+        "start_time": "2026-08-10T20:30:36.329007",
+        "end_time": "2026-08-10T20:34:46.598517",
+        "duration_seconds": 250.2695107460022,
+        "energy_wh": 27.915286532472706,
+        "emissions_g_co2": 12.019401176427175,
+        "gpu_energy_wh": 25.45346147386418,
+        "cpu_energy_wh": 1.769110696478481,
+        "ram_energy_wh": 0.6927143621300476,
+        "peak_gpu_memory_mb": 14168.1,
+        "peak_cpu_memory_mb": 2172.0,
+        "project_name": "eSEN_dynamat_naphthalene_295K_Sharma_S_seed44",
+        "model_name": "eSEN",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    }
+  ],
+  "carbon_mean_over_seeds": {
+    "duration_seconds": 250.322096,
+    "duration_seconds_std": 0.065237,
+    "energy_wh": 27.92329,
+    "energy_wh_std": 0.107756,
+    "emissions_g_co2": 12.022847,
+    "emissions_g_co2_std": 0.046396,
+    "gpu_energy_wh": 25.443528,
+    "gpu_energy_wh_std": 0.043219,
+    "cpu_energy_wh": 1.786959,
+    "cpu_energy_wh_std": 0.066141,
+    "ram_energy_wh": 0.692802,
+    "ram_energy_wh_std": 7.2e-05,
+    "peak_gpu_memory_mb": 14141.5,
+    "peak_gpu_memory_mb_std": 34.348314,
+    "peak_cpu_memory_mb": 2171.066667,
+    "peak_cpu_memory_mb_std": 0.659966
+  }
+}

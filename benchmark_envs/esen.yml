@@ -1,0 +1,36 @@
+name: esen
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --find-links https://data.pyg.org/whl/torch-2.8.0+cu128.html
+      # setup_envs.sh installs the +cu128 wheel first from PyTorch's index.
+      - torch==2.8.0
+      - torch-geometric==2.7.0
+      - torch-scatter==2.1.2+pt28cu128
+      - torch-sparse==0.6.18+pt28cu128
+      # fairchem-core 1.10 itself is installed --no-deps by setup_envs.sh:
+      # its Torch ~=2.4 metadata is too old for this Blackwell GPU, while the
+      # v1 API/checkpoint format is required by the benchmark.
+      - numpy==1.26.4
+      - e3nn>=0.5
+      - huggingface-hub>=0.27.1
+      - hydra-core
+      - lmdb
+      - numba
+      - orjson
+      - pydantic>=2.10.0
+      - pymatgen>=2023.10.3
+      - pyyaml
+      - requests
+      - submitit
+      - tensorboard
+      - torchtnt
+      - tqdm
+      - wandb
+      - scipy==1.14.1
+      - ase==3.27.0
+      - codecarbon==3.2.3

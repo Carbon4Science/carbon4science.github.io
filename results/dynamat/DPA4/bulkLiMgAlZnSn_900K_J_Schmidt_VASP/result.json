@@ -1,0 +1,129 @@
+{
+  "model": "DPA4",
+  "structure": "bulkLiMgAlZnSn_900K_J_Schmidt_VASP",
+  "temperature_K": 900,
+  "timestep_fs": 1.0,
+  "equilibration_ps": 0.0,
+  "production_ps": 1.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "seed_results": [
+    {
+      "seed": 42,
+      "equilibration_seconds": 0.328739,
+      "production_seconds": 326.433555,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/DPA4/bulkLiMgAlZnSn_900K_J_Schmidt_VASP/seed-42.traj",
+      "carbon": {
+        "start_time": "2026-08-10T22:07:43.777657",
+        "end_time": "2026-08-10T22:13:10.378672",
+        "duration_seconds": 326.6010158061981,
+        "energy_wh": 40.86944248350437,
+        "emissions_g_co2": 17.59703324179503,
+        "gpu_energy_wh": 39.43605738215439,
+        "cpu_energy_wh": 0.5290653676472782,
+        "ram_energy_wh": 0.9043197337027072,
+        "peak_gpu_memory_mb": 28484.8,
+        "peak_cpu_memory_mb": 2343.1,
+        "project_name": "DPA4_dynamat_bulkLiMgAlZnSn_900K_J_Schmidt_VASP_seed42",
+        "model_name": "DPA4",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "equilibration_seconds": 0.328564,
+      "production_seconds": 326.613888,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/DPA4/bulkLiMgAlZnSn_900K_J_Schmidt_VASP/seed-43.traj",
+      "carbon": {
+        "start_time": "2026-08-10T22:13:10.741124",
+        "end_time": "2026-08-10T22:18:37.520851",
+        "duration_seconds": 326.7797272205353,
+        "energy_wh": 40.863606531729154,
+        "emissions_g_co2": 17.59452047354703,
+        "gpu_energy_wh": 39.43160043414373,
+        "cpu_energy_wh": 0.52712995120265,
+        "ram_energy_wh": 0.9048761463827556,
+        "peak_gpu_memory_mb": 28475.6,
+        "peak_cpu_memory_mb": 2343.8,
+        "project_name": "DPA4_dynamat_bulkLiMgAlZnSn_900K_J_Schmidt_VASP_seed43",
+        "model_name": "DPA4",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "equilibration_seconds": 0.328785,
+      "production_seconds": 326.752813,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/DPA4/bulkLiMgAlZnSn_900K_J_Schmidt_VASP/seed-44.traj",
+      "carbon": {
+        "start_time": "2026-08-10T22:18:37.880877",
+        "end_time": "2026-08-10T22:24:04.833601",
+        "duration_seconds": 326.9527237415314,
+        "energy_wh": 40.819771137638845,
+        "emissions_g_co2": 17.575646399419742,
+        "gpu_energy_wh": 39.382027061153124,
+        "cpu_energy_wh": 0.5329241738351421,
+        "ram_energy_wh": 0.9048199026505852,
+        "peak_gpu_memory_mb": 28576.6,
+        "peak_cpu_memory_mb": 2343.8,
+        "project_name": "DPA4_dynamat_bulkLiMgAlZnSn_900K_J_Schmidt_VASP_seed44",
+        "model_name": "DPA4",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    }
+  ],
+  "carbon_mean_over_seeds": {
+    "duration_seconds": 326.777822,
+    "duration_seconds_std": 0.14359,
+    "energy_wh": 40.85094,
+    "energy_wh_std": 0.022168,
+    "emissions_g_co2": 17.589067,
+    "emissions_g_co2_std": 0.009545,
+    "gpu_energy_wh": 39.416562,
+    "gpu_energy_wh_std": 0.024487,
+    "cpu_energy_wh": 0.529706,
+    "cpu_energy_wh_std": 0.002409,
+    "ram_energy_wh": 0.904672,
+    "ram_energy_wh_std": 0.00025,
+    "peak_gpu_memory_mb": 28512.333333,
+    "peak_gpu_memory_mb_std": 45.598343,
+    "peak_cpu_memory_mb": 2343.566667,
+    "peak_cpu_memory_mb_std": 0.329983
+  }
+}

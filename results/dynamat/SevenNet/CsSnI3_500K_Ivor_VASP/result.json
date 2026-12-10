@@ -1,0 +1,129 @@
+{
+  "model": "SevenNet",
+  "structure": "CsSnI3_500K_Ivor_VASP",
+  "temperature_K": 500,
+  "timestep_fs": 1.0,
+  "equilibration_ps": 0.0,
+  "production_ps": 1.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "seed_results": [
+    {
+      "seed": 42,
+      "equilibration_seconds": 0.639158,
+      "production_seconds": 40.739422,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/SevenNet/CsSnI3_500K_Ivor_VASP/seed-42.traj",
+      "carbon": {
+        "start_time": "2026-08-11T00:33:45.514755",
+        "end_time": "2026-08-11T00:34:26.572535",
+        "duration_seconds": 41.057780027389526,
+        "energy_wh": 1.7016716280192072,
+        "emissions_g_co2": 0.7326836478613461,
+        "gpu_energy_wh": 1.5255764982402553,
+        "cpu_energy_wh": 0.06331825025927497,
+        "ram_energy_wh": 0.1127768795196769,
+        "peak_gpu_memory_mb": 466.5,
+        "peak_cpu_memory_mb": 1803.7,
+        "project_name": "SevenNet_dynamat_CsSnI3_500K_Ivor_VASP_seed42",
+        "model_name": "SevenNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "equilibration_seconds": 0.039716,
+      "production_seconds": 38.622198,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/SevenNet/CsSnI3_500K_Ivor_VASP/seed-43.traj",
+      "carbon": {
+        "start_time": "2026-08-11T00:34:26.643214",
+        "end_time": "2026-08-11T00:35:05.424709",
+        "duration_seconds": 38.781495809555054,
+        "energy_wh": 1.636955214903194,
+        "emissions_g_co2": 0.7048188960152235,
+        "gpu_energy_wh": 1.4705856209094037,
+        "cpu_energy_wh": 0.059461873896372024,
+        "ram_energy_wh": 0.10690772009741827,
+        "peak_gpu_memory_mb": 466.0,
+        "peak_cpu_memory_mb": 1803.7,
+        "project_name": "SevenNet_dynamat_CsSnI3_500K_Ivor_VASP_seed43",
+        "model_name": "SevenNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "equilibration_seconds": 0.038805,
+      "production_seconds": 38.762662,
+      "production_steps": 1000,
+      "trajectory": "MLIP/results/dynamat/SevenNet/CsSnI3_500K_Ivor_VASP/seed-44.traj",
+      "carbon": {
+        "start_time": "2026-08-11T00:35:05.499465",
+        "end_time": "2026-08-11T00:35:44.434229",
+        "duration_seconds": 38.93476390838623,
+        "energy_wh": 1.646844969296921,
+        "emissions_g_co2": 0.7090770978952674,
+        "gpu_energy_wh": 1.4796686837357242,
+        "cpu_energy_wh": 0.05990828069738925,
+        "ram_energy_wh": 0.10726800486380751,
+        "peak_gpu_memory_mb": 466.0,
+        "peak_cpu_memory_mb": 1803.7,
+        "project_name": "SevenNet_dynamat_CsSnI3_500K_Ivor_VASP_seed44",
+        "model_name": "SevenNet",
+        "task": "inference",
+        "hardware": {
+          "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "gpu_count": 1,
+          "gpu_memory_gb": 95.5927734375,
+          "cpu_model": "Intel(R) Xeon(R) 6740P",
+          "cpu_cores": 96,
+          "ram_gb": 502.98620986938477,
+          "cuda_version": "Driver 595.84",
+          "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+        }
+      }
+    }
+  ],
+  "carbon_mean_over_seeds": {
+    "duration_seconds": 39.591347,
+    "duration_seconds_std": 1.038811,
+    "energy_wh": 1.661824,
+    "energy_wh_std": 0.028464,
+    "emissions_g_co2": 0.715527,
+    "emissions_g_co2_std": 0.012256,
+    "gpu_energy_wh": 1.491944,
+    "gpu_energy_wh_std": 0.024069,
+    "cpu_energy_wh": 0.060896,
+    "cpu_energy_wh_std": 0.001722,
+    "ram_energy_wh": 0.108984,
+    "ram_energy_wh_std": 0.002686,
+    "peak_gpu_memory_mb": 466.166667,
+    "peak_gpu_memory_mb_std": 0.235702,
+    "peak_cpu_memory_mb": 1803.7,
+    "peak_cpu_memory_mb_std": 0.0
+  }
+}
