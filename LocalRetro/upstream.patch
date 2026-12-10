@@ -1,0 +1,12 @@
+diff --git a/Retrosynthesis.py b/Retrosynthesis.py
+index 0a01759..6ce1542 100644
+--- a/Retrosynthesis.py
++++ b/Retrosynthesis.py
+@@ -78,7 +78,6 @@ class LocalRetro():
+         for k, prediction in enumerate(predictions):
+             mol, pred_site, template, template_info, score = read_prediction(smiles, prediction, self.atom_templates, self.bond_templates, self.template_infos, True)
+             local_template = '>>'.join(['(%s)' % smarts for smarts in template.split('_')[0].split('>>')])
+-            decoded_smiles = decode_localtemplate(mol, pred_site, local_template, template_info)
+             if verbose:
+                 print ('top %s' % (k+1), pred_site, local_template, score)
+             try:

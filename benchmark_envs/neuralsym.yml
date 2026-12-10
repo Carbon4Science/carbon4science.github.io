@@ -1,0 +1,18 @@
+# Core packages observed in the benchmark environment on 2026-07-31.
+# This is a concise, installable environment spec, not an exact transitive lock.
+name: neuralsym
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - pip
+  - pip:
+      - codecarbon==3.2.3
+      - torch==2.8.0
+      - numpy==1.26.4
+      - scipy==1.13.1
+      - pandas==2.3.3
+      - rdkit-pypi==2022.9.5
+      - rdchiral==1.1.0
+      - tqdm==4.67.2

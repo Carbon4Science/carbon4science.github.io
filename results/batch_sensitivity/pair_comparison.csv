@@ -1,0 +1,7 @@
+domain,numerator_model,denominator_model,batch_size,samples,energy_ratio_of_means,ratio_change_vs_batch1_pct,numerator_accuracy_percent,denominator_accuracy_percent
+Retro,RSGPT,LocalRetro,1,128,285.8741345384025,0.0,98.4375,94.53125
+Retro,RSGPT,LocalRetro,2,128,309.1787762535933,8.152063757996352,98.4375,94.53125
+Retro,RSGPT,LocalRetro,4,128,338.7426200749685,18.49362329401789,98.4375,94.53125
+Retro,RSGPT,LocalRetro,8,128,368.22673264258077,28.807292495052785,98.4375,94.53125
+Retro,LlaSMol,LocalRetro,1,128,268.1644984926966,0.0,90.625,94.53125
+Retro,LlaSMol,LocalRetro,2,128,343.9652533285833,28.2665137488179,89.84375,94.53125

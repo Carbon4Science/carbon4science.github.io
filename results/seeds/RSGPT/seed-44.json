@@ -1,0 +1,51 @@
+{
+  "task": "Retro",
+  "model": "RSGPT",
+  "seed": 44,
+  "num_samples": 5007,
+  "top_k": 50,
+  "model_params": null,
+  "metrics": [
+    "top_1",
+    "top_5",
+    "top_10",
+    "top_50"
+  ],
+  "accuracy": {
+    "top_1": 0.7591372079089275,
+    "top_5": 0.945276612742161,
+    "top_10": 0.9662472538446175,
+    "top_50": 0.9780307569402836
+  },
+  "correct": {
+    "top_1": 3801,
+    "top_5": 4733,
+    "top_10": 4838,
+    "top_50": 4897
+  },
+  "carbon": {
+    "start_time": "2026-09-03T08:50:35.641039",
+    "end_time": "2026-09-04T01:35:18.394945",
+    "duration_seconds": 60282.75390625,
+    "energy_wh": 5107.4838373895645,
+    "emissions_g_co2": 2199.1139934133125,
+    "gpu_energy_wh": 4842.304520507185,
+    "cpu_energy_wh": 99.00253413299855,
+    "ram_energy_wh": 166.17678274939155,
+    "peak_gpu_memory_mb": 6950.2,
+    "peak_cpu_memory_mb": 12995.9,
+    "project_name": "RSGPT_Retro_seed44_benchmark",
+    "model_name": "RSGPT",
+    "task": "inference",
+    "hardware": {
+      "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gpu_count": 1,
+      "gpu_memory_gb": 95.5927734375,
+      "cpu_model": "Intel(R) Xeon(R) 6740P",
+      "cpu_cores": 96,
+      "ram_gb": 502.98620986938477,
+      "cuda_version": "Driver 595.84",
+      "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+    }
+  }
+}

@@ -31,8 +31,8 @@ class RSGPTPredictor:
     def __init__(
         self,
         weights_path: str = "weights/finetune_50k_aug20.pth",
-        config_path: str = "configs/rxngpt_llama1B.json",
-        tokenizer_path: str = "vocab.json",
+        config_path: str = "repo/configs/rxngpt_llama1B.json",
+        tokenizer_path: str = "repo/vocab.json",
         device: str = "cuda:0",
     ):
         """
@@ -44,6 +44,8 @@ class RSGPTPredictor:
             tokenizer_path: Path to HuggingFace tokenizer JSON
             device: Device to run inference on ('cuda:0', 'cuda:1', 'cpu', etc.)
         """
+        if not device.startswith("cuda") or not torch.cuda.is_available():
+            raise RuntimeError("RSGPT benchmark requires a CUDA GPU")
         self.device = device
 
         # Resolve paths relative to this file's directory
@@ -326,6 +328,26 @@ class RSGPTPredictor:
 # Convenience function
 _predictor = None
 
+
+def load_model(
+    model_path: Optional[str] = None,
+    config_path: Optional[str] = None,
+    tokenizer_path: Optional[str] = None,
+    device: str = "cuda:0",
+    **kwargs,
+) -> RSGPTPredictor:
+    """Load and cache the official RSGPT checkpoint for benchmark use."""
+    global _predictor
+    predictor_kwargs = {"device": device}
+    if model_path is not None:
+        predictor_kwargs["weights_path"] = model_path
+    if config_path is not None:
+        predictor_kwargs["config_path"] = config_path
+    if tokenizer_path is not None:
+        predictor_kwargs["tokenizer_path"] = tokenizer_path
+    _predictor = RSGPTPredictor(**predictor_kwargs)
+    return _predictor
+
 def run(smiles, top_k: int = 10, device: str = "cuda:0") -> List[Dict[str, Any]]:
     """
     Run retrosynthesis prediction.
@@ -348,7 +370,7 @@ def run(smiles, top_k: int = 10, device: str = "cuda:0") -> List[Dict[str, Any]]
     global _predictor
 
     if _predictor is None:
-        _predictor = RSGPTPredictor(device=device)
+        load_model(device=device)
 
     if isinstance(smiles, str):
         smiles_list = [smiles]

@@ -219,6 +219,7 @@ def load_model(
     _n_best = beam_size
 
     # Build OpenNMT-py Translator using Python API (loads model once)
+    import torch
     import onmt.opts as opts
 
     parser = argparse.ArgumentParser()
@@ -232,11 +233,22 @@ def load_model(
         "-batch_type", "tokens",
         "-max_length", "500",
         "-gpu", "0",
-        "-seed", "0",
+        "-seed", os.environ.get("CARBON4SCIENCE_SEED", "42"),
     ])
 
     from onmt.translate.translator import build_translator
-    _translator = build_translator(opt, report_score=False, out_file=io.StringIO())
+    # OpenNMT-py 2.2 predates PyTorch 2.6 and does not pass the new
+    # weights_only argument. Limit legacy unpickling to this official
+    # R-SMILES checkpoint load.
+    original_torch_load = torch.load
+    def _trusted_checkpoint_load(*args, **kwargs):
+        kwargs.setdefault("weights_only", False)
+        return original_torch_load(*args, **kwargs)
+    torch.load = _trusted_checkpoint_load
+    try:
+        _translator = build_translator(opt, report_score=False, out_file=io.StringIO())
+    finally:
+        torch.load = original_torch_load
 
 
 def _translate_batch(src_lines: List[str], n_best: int) -> List[List[str]]:

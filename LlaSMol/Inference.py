@@ -18,14 +18,20 @@ import re
 from typing import List, Dict, Union
 
 _ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(_ROOT_DIR))
+os.environ.setdefault(
+    'HF_HOME', os.path.join(os.path.dirname(_PROJECT_ROOT), 'apps', 'cache', 'huggingface')
+)
 
 _DEFAULT_CONFIG = {
     'model_name': 'osunlp/LlaSMol-Mistral-7B',
     'base_model': 'mistralai/Mistral-7B-v0.1',
     'model_path': None,
     'max_new_tokens': 960,
-    'num_beams': 13,
-    'num_return_sequences': 10,
+    # The LlaSMol paper uses beam_size = num_return_sequences + 3.
+    # The Retro benchmark evaluates Top-1/5/10/50, so top_k=50 must
+    # actually generate 50 ranked candidates rather than silently capping at 10.
+    'beam_size_offset': 3,
     'device': 'cuda:0',
 }
 
@@ -48,14 +54,13 @@ def _load_model():
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         print(f"[LlaSMol-Retro] Loading model... CUDA available: {torch.cuda.is_available()}", flush=True)
+        if not torch.cuda.is_available():
+            raise RuntimeError("LlaSMol benchmark requires a CUDA GPU")
 
         adapter_id = _DEFAULT_CONFIG['model_path'] or _DEFAULT_CONFIG['model_name']
         base_model_id = _DEFAULT_CONFIG['base_model']
         device = _DEFAULT_CONFIG['device']
-        if not torch.cuda.is_available():
-            device = 'cpu'
-
-        dtype = torch.bfloat16 if 'cuda' in device else torch.float32
+        dtype = torch.bfloat16
 
         _tokenizer = AutoTokenizer.from_pretrained(base_model_id)
         _tokenizer.padding_side = 'left'
@@ -70,18 +75,11 @@ def _load_model():
             device_map=device,
         )
 
-        try:
-            from peft import PeftModel as _PeftModel
-            peft_model = _PeftModel.from_pretrained(base_model, adapter_id)
-            _model = peft_model.merge_and_unload()
-            _model.eval()
-            print(f"[LlaSMol-Retro] Model loaded + LoRA merged on {device}", flush=True)
-        except Exception as e:
-            print(f"[LlaSMol-Retro] FATAL: Failed to load LoRA adapter: {e}", flush=True)
-            import traceback
-            traceback.print_exc()
-            _model = base_model
-            _model.eval()
+        from peft import PeftModel as _PeftModel
+        peft_model = _PeftModel.from_pretrained(base_model, adapter_id)
+        _model = peft_model.merge_and_unload()
+        _model.eval()
+        print(f"[LlaSMol-Retro] Model loaded + LoRA merged on {device}", flush=True)
 
         _DEFAULT_CONFIG['device'] = device
     return _model, _tokenizer
@@ -89,8 +87,11 @@ def _load_model():
 
 def load_model(model_path=None, **kwargs):
     """Load model checkpoint. Called by benchmark runner."""
+    global _model, _tokenizer
     if model_path:
         _DEFAULT_CONFIG['model_path'] = model_path
+        _model = None
+        _tokenizer = None
 
 
 def _extract_smiles(text: str) -> str:
@@ -130,6 +131,9 @@ def run(smiles: Union[str, List[str]], top_k: int = 10) -> List[Dict]:
     Returns:
         [{'input': '...', 'predictions': [{'smiles': '...', 'score': 0.95}, ...]}]
     """
+    if top_k < 1:
+        raise ValueError(f"top_k must be positive, got {top_k}")
+
     model, tokenizer = _load_model()
 
     if isinstance(smiles, str):
@@ -150,13 +154,15 @@ def run(smiles: Union[str, List[str]], top_k: int = 10) -> List[Dict]:
             attention_mask = inputs.attention_mask.to(model.device)
             input_len = input_ids.shape[1]
 
+            num_return_sequences = top_k
+            num_beams = num_return_sequences + _DEFAULT_CONFIG['beam_size_offset']
             with torch.no_grad():
                 outputs = model.generate(
                     input_ids=input_ids,
                     attention_mask=attention_mask,
                     max_new_tokens=_DEFAULT_CONFIG['max_new_tokens'],
-                    num_beams=_DEFAULT_CONFIG['num_beams'],
-                    num_return_sequences=min(top_k, _DEFAULT_CONFIG['num_return_sequences']),
+                    num_beams=num_beams,
+                    num_return_sequences=num_return_sequences,
                     do_sample=False,
                     output_scores=True,
                     return_dict_in_generate=True,
@@ -201,10 +207,7 @@ def run(smiles: Union[str, List[str]], top_k: int = 10) -> List[Dict]:
                     break
 
         except Exception as e:
-            import traceback
-            print(f"[LlaSMol-Retro] Error on '{smi[:50]}': {e}", flush=True)
-            traceback.print_exc()
-            formatted_preds = []
+            raise RuntimeError(f"LlaSMol Retro inference failed for '{smi[:50]}'") from e
 
         results.append({
             'input': smi,

@@ -1,0 +1,51 @@
+{
+  "task": "Retro",
+  "model": "RSMILES_20x",
+  "seed": 42,
+  "num_samples": 5007,
+  "top_k": 50,
+  "model_params": null,
+  "metrics": [
+    "top_1",
+    "top_5",
+    "top_10",
+    "top_50"
+  ],
+  "accuracy": {
+    "top_1": 0.554823247453565,
+    "top_5": 0.8486119432794088,
+    "top_10": 0.896345116836429,
+    "top_50": 0.9320950669063311
+  },
+  "correct": {
+    "top_1": 2778,
+    "top_5": 4249,
+    "top_10": 4488,
+    "top_50": 4667
+  },
+  "carbon": {
+    "start_time": "2026-08-31T21:32:03.451805",
+    "end_time": "2026-08-31T22:10:11.393877",
+    "duration_seconds": 2287.9420721530914,
+    "energy_wh": 91.05602723577536,
+    "emissions_g_co2": 39.20572047882609,
+    "gpu_energy_wh": 81.04153955541449,
+    "cpu_energy_wh": 3.6921450404218206,
+    "ram_energy_wh": 6.322342639939031,
+    "peak_gpu_memory_mb": 932.4,
+    "peak_cpu_memory_mb": 1750.3,
+    "project_name": "RSMILES_20x_Retro_seed42_benchmark",
+    "model_name": "RSMILES_20x",
+    "task": "inference",
+    "hardware": {
+      "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gpu_count": 1,
+      "gpu_memory_gb": 95.5927734375,
+      "cpu_model": "Intel(R) Xeon(R) 6740P",
+      "cpu_cores": 96,
+      "ram_gb": 502.98620986938477,
+      "cuda_version": "Driver 595.84",
+      "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+    }
+  }
+}

@@ -19,8 +19,9 @@ from rdchiral.main import rdchiralReaction, rdchiralReactants, rdchiralRun
 
 # Add neuralsym directory to path so local modules are importable from any working directory
 _NEURALSYM_DIR = os.path.dirname(os.path.abspath(__file__))
-if _NEURALSYM_DIR not in sys.path:
-    sys.path.insert(0, _NEURALSYM_DIR)
+_REPO_DIR = os.path.join(_NEURALSYM_DIR, 'repo')
+if _REPO_DIR not in sys.path:
+    sys.path.insert(0, _REPO_DIR)
 
 from model import TemplateNN_Highway
 from prepare_data import mol_smi_to_count_fp
@@ -28,8 +29,8 @@ from infer_config import infer_config
 
 RDLogger.DisableLog("rdApp.warning")
 
-DATA_FOLDER = Path(__file__).resolve().parent / 'data'
-CHECKPOINT_FOLDER = Path(__file__).resolve().parent / 'checkpoint'
+DATA_FOLDER = Path(_REPO_DIR) / 'data'
+CHECKPOINT_FOLDER = Path(_REPO_DIR) / 'checkpoint'
 
 _proposer = None
 

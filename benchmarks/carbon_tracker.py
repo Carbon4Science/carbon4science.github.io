@@ -8,7 +8,7 @@ Note: Task-specific metrics (accuracy, etc.) are handled by each task's evaluate
 This module focuses solely on carbon/energy measurement.
 
 Usage:
-    from Retro.benchmarks.carbon_tracker import CarbonTracker
+    from benchmarks.carbon_tracker import CarbonTracker
 
     tracker = CarbonTracker(project_name="retrosynthesis_neuralsym")
 
@@ -31,8 +31,12 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional, Dict, Any, List
 
+# import sys
+# import codecarbon
+# print(f"CodeCarbon path: {codecarbon.__file__}")
+
 try:
-    from codecarbon import EmissionsTracker
+    from codecarbon import OfflineEmissionsTracker as EmissionsTracker
     CODECARBON_AVAILABLE = True
 except ImportError:
     CODECARBON_AVAILABLE = False
@@ -155,7 +159,7 @@ class CarbonTracker:
 
     Args:
         project_name: Identifier for the experiment
-        output_dir: Directory to save results (default: Retro/results/outputs)
+        output_dir: Directory to save results (default: MLIP/results/outputs)
         model_name: Name of the model being benchmarked
         task: "training" or "inference"
         save_results: Whether to automatically save results to file
@@ -177,16 +181,20 @@ class CarbonTracker:
     def __init__(
         self,
         project_name: str,
-        output_dir: str = "Retro/results/outputs",
+        output_dir: str = "MLIP/results/outputs",
         model_name: str = "",
         task: str = "inference",
         save_results: bool = True,
+        tracking_mode: str = "process",  # "process" or "machine",
+        force_mode_cpu_load: bool = True,
     ):
         self.project_name = project_name
         self.output_dir = Path(output_dir)
         self.model_name = model_name
         self.task = task
         self.save_results = save_results
+        self.tracking_mode = tracking_mode
+        self.force_mode_cpu_load = force_mode_cpu_load
 
         self._tracker: Optional[EmissionsTracker] = None
         self._start_time: Optional[float] = None
@@ -225,8 +233,12 @@ class CarbonTracker:
                 self._tracker = EmissionsTracker(
                     project_name=self.project_name,
                     output_dir=str(self.output_dir),
-                    log_level="warning",
+                    log_level="debug",
                     save_to_file=False,  # We save our own format
+                    tracking_mode=self.tracking_mode,
+                    force_mode_cpu_load=self.force_mode_cpu_load,
+                    country_iso_code="KOR",
+                    #gpu_ids=[0],
                 )
                 self._tracker.start()
             except Exception as e:
@@ -361,12 +373,15 @@ class CarbonTracker:
                 if hasattr(self._tracker, '_total_energy'):
                     energy = self._tracker._total_energy
                     self._metrics.energy_wh = (energy.kWh * 1000) if hasattr(energy, 'kWh') else 0
-                    if hasattr(energy, 'gpu_energy'):
-                        self._metrics.gpu_energy_wh = energy.gpu_energy * 1000
-                    if hasattr(energy, 'cpu_energy'):
-                        self._metrics.cpu_energy_wh = energy.cpu_energy * 1000
-                    if hasattr(energy, 'ram_energy'):
-                        self._metrics.ram_energy_wh = energy.ram_energy * 1000
+                    # if hasattr(energy, 'gpu_energy'):
+                    #     self._metrics.gpu_energy_wh = energy.gpu_energy * 1000
+                    # if hasattr(energy, 'cpu_energy'):
+                    #     self._metrics.cpu_energy_wh = energy.cpu_energy * 1000
+                    # if hasattr(energy, 'ram_energy'):
+                    #     self._metrics.ram_energy_wh = energy.ram_energy * 1000
+                    self._metrics.gpu_energy_wh = self._tracker._total_gpu_energy.kWh * 1000 if hasattr(self._tracker, '_total_gpu_energy') else 0
+                    self._metrics.cpu_energy_wh = self._tracker._total_cpu_energy.kWh * 1000 if hasattr(self._tracker, '_total_cpu_energy') else 0
+                    self._metrics.ram_energy_wh = self._tracker._total_ram_energy.kWh * 1000 if hasattr(self._tracker, '_total_ram_energy') else 0
             except Exception as e:
                 print(f"Warning: Error collecting CodeCarbon metrics: {e}")
         else:
@@ -441,7 +456,7 @@ class CarbonTracker:
         print("=" * 60 + "\n")
 
 
-def aggregate_results(results_dir: str = "Retro/results/outputs") -> List[Dict[str, Any]]:
+def aggregate_results(results_dir: str = "MLIP/results/outputs") -> List[Dict[str, Any]]:
     """
     Aggregate all benchmark results from JSON files.
 

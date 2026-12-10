@@ -16,9 +16,17 @@ Usage:
     results = model.run(["CCO", "CC(=O)O"])
 """
 
+import os
+import sys
 from typing import List, Optional, Union
 
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+_CHEMFORMER_REPO = os.path.join(_THIS_DIR, "repo")
+if _CHEMFORMER_REPO not in sys.path:
+    sys.path.insert(0, _CHEMFORMER_REPO)
+
 import omegaconf as oc
+import torch
 from rdkit import Chem
 
 import molbart.utils.data_utils as util
@@ -61,6 +69,9 @@ class ChemformerInference:
             device: Device to run on ("cuda" or "cpu")
             n_gpus: Number of GPUs (set to 0 for CPU-only)
         """
+        if device != "cuda" or n_gpus < 1 or not torch.cuda.is_available():
+            raise RuntimeError("Chemformer benchmark requires a CUDA GPU")
+
         # Build config
         self.config = oc.OmegaConf.create({
             "model_path": model_path,
@@ -77,14 +88,20 @@ class ChemformerInference:
             "datamodule": None,
         })
 
-        # Handle CPU mode
-        if n_gpus < 1 or device == "cpu":
-            self.config.n_gpus = 0
-            self.config.device = "cpu"
-            self.config.data_device = "cpu"
+        # PyTorch 2.6+ defaults to weights_only=True, while this official 2021
+        # Lightning checkpoint contains callback metadata. Keep the override
+        # scoped to loading that trusted checkpoint.
+        original_torch_load = torch.load
 
-        # Initialize model
-        self.chemformer = Chemformer(self.config)
+        def legacy_checkpoint_load(*args, **load_kwargs):
+            load_kwargs.setdefault("weights_only", False)
+            return original_torch_load(*args, **load_kwargs)
+
+        torch.load = legacy_checkpoint_load
+        try:
+            self.chemformer = Chemformer(self.config)
+        finally:
+            torch.load = original_torch_load
         self.n_beams = n_beams
 
     def run(
@@ -130,6 +147,8 @@ class ChemformerInference:
             dataset_path="",
         )
         datamodule.setup()
+        # Each call contains one/few inputs; avoid spawning workers on every call.
+        datamodule._num_workers = 0
 
         # Run prediction
         predictions, log_lhs, original_smiles = self.chemformer.predict(

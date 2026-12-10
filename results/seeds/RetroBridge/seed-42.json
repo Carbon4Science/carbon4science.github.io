@@ -1,0 +1,51 @@
+{
+  "task": "Retro",
+  "model": "RetroBridge",
+  "seed": 42,
+  "num_samples": 5007,
+  "top_k": 50,
+  "model_params": 4622998,
+  "metrics": [
+    "top_1",
+    "top_5",
+    "top_10",
+    "top_50"
+  ],
+  "accuracy": {
+    "top_1": 0.2212901937287797,
+    "top_5": 0.3936488915518274,
+    "top_10": 0.4489714399840224,
+    "top_50": 0.5280607149990014
+  },
+  "correct": {
+    "top_1": 1108,
+    "top_5": 1971,
+    "top_10": 2248,
+    "top_50": 2644
+  },
+  "carbon": {
+    "start_time": "2026-08-22T13:06:44.961468",
+    "end_time": "2026-08-24T17:19:00.104983",
+    "duration_seconds": 187935.14351511002,
+    "energy_wh": 8134.396427055252,
+    "emissions_g_co2": 3502.4026664078992,
+    "gpu_energy_wh": 7304.743654068019,
+    "cpu_energy_wh": 310.91864192650246,
+    "ram_energy_wh": 518.734131060684,
+    "peak_gpu_memory_mb": 600.8,
+    "peak_cpu_memory_mb": 2134.1,
+    "project_name": "RetroBridge_Retro_seed42_benchmark",
+    "model_name": "RetroBridge",
+    "task": "inference",
+    "hardware": {
+      "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gpu_count": 1,
+      "gpu_memory_gb": 95.5927734375,
+      "cpu_model": "Intel(R) Xeon(R) 6740P",
+      "cpu_cores": 96,
+      "ram_gb": 502.98620986938477,
+      "cuda_version": "Driver 595.84",
+      "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+    }
+  }
+}

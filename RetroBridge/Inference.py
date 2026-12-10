@@ -16,8 +16,16 @@ warnings.filterwarnings("ignore", category=UserWarning)
 
 # Add RetroBridge directory to path so 'src' package is importable from any working directory
 _RETROBRIDGE_DIR = os.path.dirname(os.path.abspath(__file__))
-if _RETROBRIDGE_DIR not in sys.path:
-    sys.path.insert(0, _RETROBRIDGE_DIR)
+_SOURCE_DIR = os.path.join(_RETROBRIDGE_DIR, "repo")
+if not os.path.isdir(os.path.join(_SOURCE_DIR, "src")):
+    raise RuntimeError(
+        f"RetroBridge source is missing at {_SOURCE_DIR}. "
+        "Run bash benchmarks/prepare_sources.sh first."
+    )
+if _SOURCE_DIR not in sys.path:
+    # The official checkpoint pickles classes from the top-level ``src``
+    # package, so the cloned repository itself must be on sys.path.
+    sys.path.insert(0, _SOURCE_DIR)
 
 import torch
 from rdkit import Chem

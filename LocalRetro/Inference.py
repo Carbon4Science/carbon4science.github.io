@@ -11,17 +11,24 @@ import sys
 
 # Set default paths relative to this file's location
 _ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+_SOURCE_DIR = os.path.join(_ROOT_DIR, 'repo')
+if not os.path.isfile(os.path.join(_SOURCE_DIR, 'Retrosynthesis.py')):
+    raise RuntimeError(
+        f"LocalRetro source is missing at {_SOURCE_DIR}. "
+        "Run bash benchmarks/prepare_sources.sh first."
+    )
 
 # Add scripts directory to path for imports
-_SCRIPTS_DIR = os.path.join(_ROOT_DIR, 'scripts')
-if _SCRIPTS_DIR not in sys.path:
-    sys.path.insert(0, _SCRIPTS_DIR)
+_SCRIPTS_DIR = os.path.join(_SOURCE_DIR, 'scripts')
+for _path in (_SOURCE_DIR, _SCRIPTS_DIR):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 _DEFAULT_ARGS = {
     'dataset': 'USPTO_50K',
-    'data_dir': os.path.join(_ROOT_DIR, 'data', 'USPTO_50K'),
-    'config_path': os.path.join(_ROOT_DIR, 'data', 'configs', 'default_config.json'),
-    'model_path': os.path.join(_ROOT_DIR, 'models', 'LocalRetro_USPTO_50K.pth'),
+    'data_dir': os.path.join(_SOURCE_DIR, 'data', 'USPTO_50K'),
+    'config_path': os.path.join(_SOURCE_DIR, 'data', 'configs', 'default_config.json'),
+    'model_path': os.path.join(_SOURCE_DIR, 'models', 'LocalRetro_USPTO_50K.pth'),
     'device': 'cuda:0',
 }
 
@@ -35,12 +42,7 @@ def _get_model():
         import torch
 
         # Add LocalRetro directory to path for internal imports (scripts, LocalTemplate)
-        _localretro_dir = os.path.dirname(os.path.abspath(__file__))
-        if _localretro_dir not in sys.path:
-            sys.path.insert(0, _localretro_dir)
-
-        # Now import LocalRetro class from Retrosynthesis.py
-        from Retro.LocalRetro.Retrosynthesis import LocalRetro
+        from Retrosynthesis import LocalRetro
 
         args = _DEFAULT_ARGS.copy()
         if not torch.cuda.is_available():

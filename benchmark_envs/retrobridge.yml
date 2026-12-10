@@ -1,0 +1,23 @@
+# Used by RetroBridge.
+# Core packages observed in the benchmark environment on 2026-07-31.
+# This is a concise, installable environment spec, not an exact transitive lock.
+name: retrobridge
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - rdkit=2023.09.5
+  - pip
+  - pip:
+      - codecarbon==3.2.3
+      - torch==2.8.0
+      - torch-geometric==2.4.0
+      - pytorch-lightning==2.2.0
+      - numpy==1.26.4
+      - scipy==1.13.1
+      - pandas==1.5.3
+      - networkx==2.8.7
+      - matplotlib==3.6.1
+      - imageio==2.34.0
+      - wandb==0.16.3

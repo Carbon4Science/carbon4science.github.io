@@ -1,0 +1,25 @@
+# Used by MEGAN.
+# Core packages observed in the benchmark environment on 2026-07-31.
+# The source environment has stale torch distribution metadata (2.6.0+cu124),
+# while importing torch actually loads 2.11.0+cu130. The runtime version used
+# by the benchmark is recorded below.
+name: megan2
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - codecarbon==3.2.3
+      - torch==2.11.0
+      - rdkit-pypi==2022.9.5
+      - gin-config==0.3.0
+      - numpy==1.26.4
+      - scipy==1.15.3
+      - pandas==2.3.3
+      - networkx==3.4.2
+      - tensorflow-cpu==2.21.0
+      - argh==0.31.3
+      - gitpython==3.1.59
+      - checksumdir==1.3.0

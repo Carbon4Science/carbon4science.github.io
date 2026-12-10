@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.log
+*.traj
+*.pt
+*.pth
+*.ckpt
+*.pth.tar
+/benchmarks/logs/
+/results/benchmark_runs/
+/results/outputs/
+/validation/batch_sensitivity/results/
+/Chemformer/repo/
+/LocalRetro/repo/
+/MEGAN/repo/
+/RetroBridge/repo/
+/neuralsym/repo/

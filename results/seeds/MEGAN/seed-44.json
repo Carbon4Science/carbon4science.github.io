@@ -1,0 +1,73 @@
+{
+  "task": "Retro",
+  "model": "MEGAN",
+  "seed": 44,
+  "num_samples": 5007,
+  "top_k": 50,
+  "model_params": 9793142,
+  "metrics": [
+    "top_1",
+    "top_5",
+    "top_10",
+    "top_50"
+  ],
+  "accuracy": {
+    "top_1": 0.6287197922907929,
+    "top_5": 0.8336329139205113,
+    "top_10": 0.8703814659476733,
+    "top_50": 0.9009386858398243
+  },
+  "correct": {
+    "top_1": 3148,
+    "top_5": 4174,
+    "top_10": 4358,
+    "top_50": 4511
+  },
+  "carbon": {
+    "start_time": "2026-11-02T15:22:24.081998",
+    "end_time": "2026-11-02T15:33:44.949974",
+    "duration_seconds": 680.8679759502411,
+    "energy_wh": 23.823048715620235,
+    "emissions_g_co2": 10.257418616338459,
+    "gpu_energy_wh": 20.841824173444934,
+    "cpu_energy_wh": 1.1079047690192054,
+    "ram_energy_wh": 1.8733197731560924,
+    "peak_gpu_memory_mb": 270.2,
+    "peak_cpu_memory_mb": 1785.3,
+    "project_name": "MEGAN_Retro_seed44_benchmark",
+    "model_name": "MEGAN",
+    "task": "inference",
+    "hardware": {
+      "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gpu_count": 1,
+      "gpu_memory_gb": 95.5927734375,
+      "cpu_model": "Intel(R) Xeon(R) 6740P",
+      "cpu_cores": 96,
+      "ram_gb": 502.98620223999023,
+      "cuda_version": "Driver 595.84",
+      "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+    }
+  },
+  "execution_revision": {
+    "id": "inference_execution_fix_20261102",
+    "code_sha256": {
+      "Forward/MEGAN/Inference.py": "5946ece11a6835b299044a2eaed5fefad6a892eefdbdb5e9be780292dd0702c8",
+      "Retro/MEGAN/Inference.py": "b0f52bb3216c6f549c70160ae5c92abd1776bf16420a97a555a8fa0d732f4e82",
+      "Forward/Chemformer/Inference.py": "4d4866e8828336f94c3d4fe6ccf565ba11234b3873772a9d1a4f1b1268cbea5f",
+      "Retro/Chemformer/Inference.py": "d34a125017461f80b8aae442d179647ff0f71232ecbc9accc4dfc9b8e018248e",
+      "Retro/LocalRetro/Inference.py": "76558373473ced68011f2429758d26f09d2be3797bf7a566118b09371ff28f6d",
+      "Retro/LocalRetro/repo/Retrosynthesis.py": "389a76a3ee6232af6a850807800d5a02cdc87b4b429b4fbdcab7b7e2a33208c7",
+      "shared/reaction_batch.py": "21efd35a0d84b83deff0e02a8311d34af644a809e6e8e198a61f87b46239731e",
+      "Forward/benchmarks/run_benchmark.py": "fa038d7ed71841cf21db00967d9f9c70a0ba429728ad1f633eb1e39479902fc0",
+      "Retro/benchmarks/run_benchmark.py": "5119ca00d43837852ac041d5a9f475cd1ed5370eda060f370b67150d44a34fa3",
+      "Forward/evaluate.py": "59de2d111857abb9b0286e1ff11b89fbbec3ba186572db62fb9f9c89ce1a49cd",
+      "Retro/evaluate.py": "323608723819aab70bf8d20ccc46d50143560320f2f2be77a446a4bde9a8ed8b",
+      "Forward/benchmarks/configs/models.yaml": "3516b09072e72bad10d12cbf41c880c32e356ed0bfb0e7fe5afa6c37080147c8",
+      "Retro/benchmarks/configs/models.yaml": "d6d5ab62151a7713d0be81f634ad514676faa6345defe6bf13ccb29bc6ccdb4c",
+      "validation/inference_remeasurement/check_results.py": "8307ee5725ff3c89684a512d885f2792f93ddbe9faa0f8636daf056c6e1e8e55",
+      "validation/inference_remeasurement/run_reruns.sh": "45835d213437c188df016fef93aed91d03172018944e296fa930555e05100a7b"
+    },
+    "reaction_batch_size": 1,
+    "changes": "beam path batch 1 -> 10; beam width unchanged"
+  }
+}
