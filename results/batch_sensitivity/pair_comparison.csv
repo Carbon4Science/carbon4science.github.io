@@ -1,0 +1,5 @@
+domain,numerator_model,denominator_model,batch_size,samples,energy_ratio_of_means,ratio_change_vs_batch1_pct,numerator_accuracy_percent,denominator_accuracy_percent
+Forward,LlaSMol,MEGAN,1,128,121.86928532943405,0.0,86.71875,85.9375
+Forward,LlaSMol,MEGAN,2,128,105.75073029728188,-13.226101218679421,85.9375,85.9375
+Forward,LlaSMol,MEGAN,4,128,125.54412987703579,3.0153984555402857,86.71875,85.9375
+Forward,LlaSMol,MEGAN,8,128,177.70479804799098,45.815902315028545,86.71875,85.9375

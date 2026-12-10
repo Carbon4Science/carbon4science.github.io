@@ -51,13 +51,16 @@ def _load_model(device: str = "cuda:0"):
     from rdkit import RDLogger
     RDLogger.DisableLog("rdApp.*")
 
-    set_seed(42)
+    set_seed(int(os.environ.get("CARBON4SCIENCE_SEED", "42")))
 
     _device = torch.device(device if torch.cuda.is_available() else "cpu")
 
     # Load checkpoint
     assert os.path.exists(_CHECKPOINT_PATH), f"Checkpoint not found: {_CHECKPOINT_PATH}"
-    state = torch.load(_CHECKPOINT_PATH, map_location="cpu")
+    # Official Graph2SMILES checkpoints contain an argparse.Namespace with
+    # the architecture arguments, so they cannot use PyTorch 2.6+'s
+    # weights_only default.
+    state = torch.load(_CHECKPOINT_PATH, map_location="cpu", weights_only=False)
     _pretrain_args = state["args"]
     pretrain_state_dict = state["state_dict"]
 

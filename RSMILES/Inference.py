@@ -79,8 +79,20 @@ def _load_translator():
                 '-gpu', str(gpu),
             ])
 
-            _translator = build_translator(opt, report_score=False,
-                                           out_file=io.StringIO())
+            # OpenNMT-py 2.2 predates PyTorch 2.6 and does not pass the new
+            # weights_only argument. The official R-SMILES checkpoint stores
+            # OpenNMT field objects, so scope the legacy load behaviour to
+            # this trusted checkpoint load only.
+            original_torch_load = torch.load
+            def _trusted_checkpoint_load(*args, **kwargs):
+                kwargs.setdefault("weights_only", False)
+                return original_torch_load(*args, **kwargs)
+            torch.load = _trusted_checkpoint_load
+            try:
+                _translator = build_translator(opt, report_score=False,
+                                               out_file=io.StringIO())
+            finally:
+                torch.load = original_torch_load
         except ImportError:
             raise ImportError(
                 "OpenNMT-py >= 2.2.0 is required. Install with: pip install OpenNMT-py==2.2.0"

@@ -1,0 +1,23 @@
+# Used by Forward LocalTransform and Retro LocalRetro.
+# Core packages observed in the benchmark environment on 2026-07-31.
+# This is a concise environment spec, not an exact transitive lock.
+name: rdenv
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - rdkit=2025.09.5
+  - numpy=2.2.6
+  - scipy=1.15.3
+  - pandas=2.3.3
+  - pip
+  - pip:
+      - codecarbon==3.2.3
+      - --find-links https://data.dgl.ai/wheels/cu121/repo.html
+      - torch==2.11.0
+      - torchvision==0.26.0
+      - dgl==1.1.3+cu121
+      - dgllife==0.3.2
+      - networkx==3.4.2
+      - matplotlib==3.10.8

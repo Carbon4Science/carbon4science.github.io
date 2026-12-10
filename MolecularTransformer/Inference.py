@@ -19,9 +19,12 @@ import tempfile
 from typing import List, Dict, Union
 
 _ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+_OFFICIAL_REPO = os.path.join(_ROOT_DIR, "repo")
 
 _DEFAULT_CONFIG = {
-    'model_path': os.path.join(_ROOT_DIR, 'checkpoint', 'model.pt'),
+    'model_path': os.path.join(
+        _ROOT_DIR, 'checkpoint', 'MIT_mixed_augm_model_average_20.pt'
+    ),
     'beam_size': 5,
     'batch_size': 64,
     'max_length': 200,
@@ -29,6 +32,7 @@ _DEFAULT_CONFIG = {
 }
 
 _translator = None
+_translator_beam_size = None
 
 
 def _smi_tokenize(smi: str) -> str:
@@ -43,14 +47,17 @@ def _detokenize(tokens: str) -> str:
     return tokens.replace(' ', '')
 
 
-def _load_translator():
+def _load_translator(beam_size: int):
     """Lazy-load the OpenNMT translator."""
-    global _translator
-    if _translator is None:
+    global _translator, _translator_beam_size
+    if _translator is None or _translator_beam_size != beam_size:
         import torch
 
-        if _ROOT_DIR not in sys.path:
-            sys.path.insert(0, _ROOT_DIR)
+        if not torch.cuda.is_available():
+            raise RuntimeError("MolecularTransformer benchmark requires a CUDA GPU")
+
+        if _OFFICIAL_REPO not in sys.path:
+            sys.path.insert(0, _OFFICIAL_REPO)
 
         try:
             import onmt
@@ -61,22 +68,34 @@ def _load_translator():
             onmt.opts.translate_opts(parser)
 
             model_path = _DEFAULT_CONFIG['model_path']
-            gpu = _DEFAULT_CONFIG['gpu'] if torch.cuda.is_available() else -1
+            gpu = _DEFAULT_CONFIG['gpu']
 
             opt = parser.parse_args([
                 '-model', model_path,
                 '-src', '/dev/null',
-                '-n_best', str(_DEFAULT_CONFIG['beam_size']),
+                '-n_best', str(beam_size),
                 '-batch_size', str(_DEFAULT_CONFIG['batch_size']),
-                '-beam_size', str(_DEFAULT_CONFIG['beam_size']),
+                '-beam_size', str(beam_size),
                 '-max_length', str(_DEFAULT_CONFIG['max_length']),
                 '-replace_unk',
                 '-gpu', str(gpu),
             ])
 
             import io
-            _translator = build_translator(opt, report_score=False,
-                                           out_file=io.StringIO())
+            original_torch_load = torch.load
+
+            def legacy_checkpoint_load(*args, **load_kwargs):
+                load_kwargs.setdefault("weights_only", False)
+                return original_torch_load(*args, **load_kwargs)
+
+            torch.load = legacy_checkpoint_load
+            try:
+                _translator = build_translator(
+                    opt, report_score=False, out_file=io.StringIO()
+                )
+                _translator_beam_size = beam_size
+            finally:
+                torch.load = original_torch_load
         except ImportError:
             raise ImportError(
                 "OpenNMT-py is required. Install with: pip install OpenNMT-py==1.2.0"
@@ -86,8 +105,11 @@ def _load_translator():
 
 def load_model(model_path=None, **kwargs):
     """Load model checkpoint. Called by benchmark runner."""
+    global _translator, _translator_beam_size
     if model_path:
         _DEFAULT_CONFIG['model_path'] = model_path
+        _translator = None
+        _translator_beam_size = None
 
 
 def run(smiles: Union[str, List[str]], top_k: int = 5) -> List[Dict]:
@@ -101,7 +123,7 @@ def run(smiles: Union[str, List[str]], top_k: int = 5) -> List[Dict]:
     Returns:
         [{'input': '...', 'predictions': [{'smiles': '...', 'score': 0.95}, ...]}]
     """
-    translator = _load_translator()
+    translator = _load_translator(top_k)
 
     if isinstance(smiles, str):
         smiles_list = [smiles]
@@ -110,17 +132,17 @@ def run(smiles: Union[str, List[str]], top_k: int = 5) -> List[Dict]:
 
     results = []
     for smi in smiles_list:
+        tokenized = _smi_tokenize(smi)
+
+        # Write tokenized input to temp file
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False) as f:
+            f.write(tokenized + '\n')
+            src_path = f.name
+
         try:
-            tokenized = _smi_tokenize(smi)
-
-            # Write tokenized input to temp file
-            with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False) as f:
-                f.write(tokenized + '\n')
-                src_path = f.name
-
             # Translate
             scores, predictions = translator.translate(
-                src=src_path,
+                src_path=src_path,
                 batch_size=1,
             )
 
@@ -137,9 +159,8 @@ def run(smiles: Union[str, List[str]], top_k: int = 5) -> List[Dict]:
                             'score': score
                         })
 
+        finally:
             os.unlink(src_path)
-        except Exception:
-            formatted_preds = []
 
         results.append({
             'input': smi,

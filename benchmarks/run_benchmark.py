@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """
-Benchmark Runner for Forward (Forward Reaction Prediction)
+Unified Benchmark Runner for Carbon4Science - Forward Reaction Prediction
+
+Dynamically loads task-specific evaluation modules from each task directory.
 
 Usage:
-    python benchmarks/run_benchmark.py --model LocalTransform --track_carbon
-    python benchmarks/run_benchmark.py --model neuralsym --limit 500
+    python run_benchmark.py --task Forward --model MolecularTransformer --track_carbon
+    python run_benchmark.py --task Forward --model neuralsym --limit 500
 """
 
 import argparse
 import importlib
+import os
 import sys
 import json
+import inspect
+import random
 import time
 from pathlib import Path
 from typing import List, Dict, Any, Optional
@@ -18,55 +23,139 @@ from typing import List, Dict, Any, Optional
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 
-TASK_NAME = "Forward"
 
-EVAL_MODULE = "evaluate"
+def get_carbon_tracker_class():
+    """Use the benchmark tracker and CodeCarbon in the active model environment."""
+    from benchmarks.carbon_tracker import CarbonTracker
+    return CarbonTracker
 
-MODELS = {
-    "neuralsym": "neuralsym.Inference",
-    "MolecularTransformer": "MolecularTransformer.Inference",
-    "MEGAN": "MEGAN.Inference",
-    "Graph2SMILES": "Graph2SMILES.Inference",
-    "Chemformer": "Chemformer.Inference",
-    "RSMILES_20x": "RSMILES.Inference",
-    "LlaSMol": "LlaSMol.Inference",
-    "WLDN": "WLDN.Inference",
+
+def set_global_seed(seed: int) -> None:
+    """Seed common RNGs before importing/initializing a model."""
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    os.environ["CARBON4SCIENCE_SEED"] = str(seed)
+    random.seed(seed)
+    try:
+        import numpy as np
+        np.random.seed(seed)
+    except ImportError:
+        pass
+    try:
+        import torch
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
+    except ImportError:
+        pass
+
+
+def run_model_once(model_run, product, top_k, seed):
+    """Pass seed to models that expose it; global RNG seeding covers the rest."""
+    parameters = inspect.signature(model_run).parameters
+    kwargs = {"top_k": top_k}
+    if "seed" in parameters:
+        kwargs["seed"] = seed
+    return model_run(product, **kwargs)
+
+
+# Task to evaluation module mapping
+TASKS = {
+    "Forward": {
+        "eval_module": "evaluate",
+        "models": {
+            "neuralsym": "neuralsym.Inference",
+            "MolecularTransformer": "MolecularTransformer.Inference",
+            "MEGAN": "MEGAN.Inference",
+            "RSMILES_20x": "RSMILES.Inference",
+            "LlaSMol": "LlaSMol.Inference",
+            "Graph2SMILES": "Graph2SMILES.Inference",
+            "Chemformer": "Chemformer.Inference",
+            "LocalTransform": "LocalTransform.Inference",
+        }
+    },
 }
 
-MODEL_ENVS = {
-    "neuralsym": "neuralsym",
-    "MolecularTransformer": "mol_transformer",
-    "MEGAN": "megan",
-    "Graph2SMILES": "mol_transformer",
-    "Chemformer": "chemformer",
-    "RSMILES_20x": "rsmiles",
-    "LlaSMol": "llasmol",
-    "WLDN": "wldn",
-}
+
+def get_task_evaluator(task_name: str):
+    """Load the task-specific evaluation module."""
+    if task_name not in TASKS:
+        raise ValueError(f"Unknown task: {task_name}. Available: {list(TASKS.keys())}")
+
+    eval_module_name = TASKS[task_name]["eval_module"]
+    try:
+        eval_module = importlib.import_module(eval_module_name)
+        return eval_module
+    except ImportError as e:
+        raise ImportError(f"Could not load evaluation module for {task_name}: {e}")
 
 
-def get_task_evaluator():
-    return importlib.import_module(EVAL_MODULE)
+def _load_model_config(model_name: str) -> dict:
+    """Load model config from models.yaml if available."""
+    config_path = Path(__file__).resolve().parent / "configs" / "models.yaml"
+    if not config_path.exists():
+        return {}
+    try:
+        import yaml
+        with open(config_path) as f:
+            configs = yaml.safe_load(f)
+        return configs.get(model_name, {})
+    except ImportError:
+        return {}
 
 
-def get_model_run_func(model_name: str):
-    if model_name not in MODELS:
-        raise ValueError(f"Unknown model: {model_name}. Available: {list(MODELS.keys())}")
-    module = importlib.import_module(MODELS[model_name])
+def get_model_run_func(task_name: str, model_name: str):
+    """Load the model's run function, handling model-specific initialization."""
+    if task_name not in TASKS:
+        raise ValueError(f"Unknown task: {task_name}")
+
+    models = TASKS[task_name]["models"]
+    if model_name not in models:
+        raise ValueError(f"Unknown model: {model_name}. Available for {task_name}: {list(models.keys())}")
+
+    module_name = models[model_name]
+    module = importlib.import_module(module_name)
+
+    # If the module has a load_model() function, call it first
+    if hasattr(module, 'load_model') and callable(module.load_model):
+        config = _load_model_config(model_name)
+        checkpoint = config.get('checkpoint')
+        if checkpoint:
+            local_path = ROOT_DIR / checkpoint
+            if local_path.exists():
+                checkpoint = str(local_path)
+            # else: keep as-is (e.g. HuggingFace ID like 'osunlp/LlaSMol-Mistral-7B')
+        vocabulary = config.get('vocabulary')
+        if vocabulary:
+            vocabulary = str(ROOT_DIR / vocabulary)
+
+        kwargs = {}
+        if checkpoint:
+            kwargs['model_path'] = checkpoint
+        if vocabulary:
+            kwargs['vocabulary_path'] = vocabulary
+        augmentation_factor = config.get('augmentation_factor')
+        if augmentation_factor is not None:
+            kwargs['augmentation_factor'] = augmentation_factor
+        if kwargs:
+            module.load_model(**kwargs)
+
     return module.run
 
 
-def count_model_parameters(model_name: str) -> Optional[int]:
+def count_model_parameters(task_name: str, model_name: str) -> Optional[int]:
+    """Count trainable parameters by inspecting loaded modules for PyTorch models."""
     try:
         import torch
-        module_name = MODELS[model_name]
+        module_name = TASKS[task_name]["models"][model_name]
         module = sys.modules.get(module_name)
         if module is None:
             return None
+
         for attr_name in dir(module):
             obj = getattr(module, attr_name, None)
             if isinstance(obj, torch.nn.Module):
                 return sum(p.numel() for p in obj.parameters())
+
         for var_name in ['_model', '_proposer', '_model_instance']:
             obj = getattr(module, var_name, None)
             if obj is None:
@@ -82,6 +171,7 @@ def count_model_parameters(model_name: str) -> Optional[int]:
 
 
 def run_benchmark(
+    task_name: str,
     model_name: str,
     limit: Optional[int] = None,
     top_k: int = 5,
@@ -90,39 +180,62 @@ def run_benchmark(
     data_path: Optional[str] = None,
     output_path: Optional[str] = None,
     save_predictions: Optional[str] = None,
+    seed: int = 42,
     verbose: bool = True,
 ) -> Dict[str, Any]:
-    evaluator = get_task_evaluator()
-    model_run = get_model_run_func(model_name)
+    """
+    Run benchmark for a model on a task.
+
+    Args:
+        task_name: Task name (Forward)
+        model_name: Model name within the task
+        limit: Limit number of test samples (optional)
+        top_k: Number of predictions per sample
+        metrics: Metrics to compute (uses task defaults if None)
+        track_carbon: Whether to track carbon emissions
+        data_path: Custom test data path (optional)
+        output_path: Path to save results JSON (optional)
+        save_predictions: Path to save raw predictions JSON (optional)
+        verbose: Print progress updates
+
+    Returns:
+        Results dictionary with accuracy and carbon metrics
+    """
+    set_global_seed(seed)
+    evaluator = get_task_evaluator(task_name)
+    model_run = get_model_run_func(task_name, model_name)
 
     if metrics is None:
         metrics = evaluator.METRICS
 
     if verbose:
         print("=" * 60)
-        print(f"Task:    {TASK_NAME}")
+        print(f"Task:    {task_name}")
         print(f"Model:   {model_name}")
         print(f"Metrics: {metrics}")
         print(f"Top-k:   {top_k}")
         print(f"Limit:   {limit or 'Full dataset'}")
         print(f"Carbon:  {'Yes' if track_carbon else 'No'}")
+        print(f"Seed:    {seed}")
         print("=" * 60)
         print()
 
     if verbose:
         print("Loading test data...")
+    if model_name == "LlaSMol" and data_path is None:
+        data_path = str(ROOT_DIR / "data/test_kekule.csv")
     test_cases = evaluator.load_test_data(data_path=data_path, limit=limit)
     if verbose:
-        print(f"Loaded {len(test_cases)} test cases\n")
+        print(f"Loaded {len(test_cases)} test cases")
+        print()
 
     if track_carbon:
-        sys.path.insert(0, str(ROOT_DIR / "benchmarks"))
-        from carbon_tracker import CarbonTracker
+        CarbonTracker = get_carbon_tracker_class()
         tracker = CarbonTracker(
-            project_name=f"{model_name}_{TASK_NAME}_benchmark",
+            project_name=f"{model_name}_{task_name}_seed{seed}_benchmark",
             model_name=model_name,
             task="inference",
-            save_results=False,
+            save_results=False
         )
     else:
         tracker = None
@@ -139,15 +252,15 @@ def run_benchmark(
 
     for i, tc in enumerate(test_cases):
         try:
-            result = model_run(tc['reactants'], top_k=top_k)
-            predictions.append(result[0] if result else {'input': tc['reactants'], 'predictions': []})
-        except Exception:
-            predictions.append({'input': tc['reactants'], 'predictions': []})
+            result = run_model_once(model_run, tc["product"], top_k, seed)
+            predictions.append(result[0] if result else {'input': tc['product'], 'predictions': []})
+        except Exception as e:
+            predictions.append({'input': tc['product'], 'predictions': []})
 
         if verbose and (i + 1) % 100 == 0:
-            intermediate_results = evaluator.evaluate(predictions, test_cases[:i+1], metrics)
-            acc_str = ", ".join([f"{m}: {intermediate_results[m]*100:.1f}%" for m in metrics[:2]])
-            print(f"  {i+1}/{len(test_cases)} - {acc_str}")
+            # Computing metrics here re-canonicalizes every previous prediction at
+            # each progress interval, making a full benchmark quadratic in size.
+            print(f"  {i+1}/{len(test_cases)}")
             sys.stdout.flush()
 
     duration = time.time() - start_time
@@ -159,14 +272,16 @@ def run_benchmark(
         carbon_metrics = {"duration_seconds": duration}
 
     if verbose:
-        print("\nEvaluating predictions...")
+        print()
+        print("Evaluating predictions...")
     eval_results = evaluator.evaluate(predictions, test_cases, metrics)
 
-    num_params = count_model_parameters(model_name)
+    num_params = count_model_parameters(task_name, model_name)
 
     results = {
-        "task": TASK_NAME,
+        "task": task_name,
         "model": model_name,
+        "seed": seed,
         "num_samples": len(test_cases),
         "top_k": top_k,
         "model_params": num_params,
@@ -204,8 +319,11 @@ def run_benchmark(
         if co2_g > 0:
             print(f"CO2:      {co2_g:.4f} g")
         peak_gpu = carbon_metrics.get('peak_gpu_memory_mb', 0)
+        peak_cpu = carbon_metrics.get('peak_cpu_memory_mb', 0)
         if peak_gpu > 0:
             print(f"Peak GPU: {peak_gpu:.1f} MB")
+        if peak_cpu > 0:
+            print(f"Peak CPU: {peak_cpu:.1f} MB")
         print("=" * 60)
 
     if output_path:
@@ -218,7 +336,7 @@ def run_benchmark(
         pred_data = []
         for pred, tc in zip(predictions, test_cases):
             pred_data.append({
-                "input": tc["reactants"],
+                "input": tc["product"],
                 "ground_truth": tc["ground_truth"],
                 "predictions": pred.get("predictions", []) if isinstance(pred, dict) else pred,
             })
@@ -231,23 +349,70 @@ def run_benchmark(
 
 
 def main():
-    parser = argparse.ArgumentParser(description=f"Benchmark Runner for {TASK_NAME}")
+    parser = argparse.ArgumentParser(
+        description="Unified Benchmark Runner for Carbon4Science - Forward Reaction Prediction",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
 
+    parser.add_argument("--task", type=str, default="Forward",
+                        help=f"Task: {', '.join(TASKS.keys())} (default: Forward)")
     parser.add_argument("--model", type=str, required=True,
-                        help=f"Model name: {', '.join(MODELS.keys())}")
+                        help="Model name within the task")
     parser.add_argument("--metrics", type=str, nargs="+",
                         help="Metrics to compute (uses task defaults if not specified)")
-    parser.add_argument("--limit", type=int, help="Limit number of test samples")
+
+    parser.add_argument("--limit", type=int,
+                        help="Limit number of test samples")
     parser.add_argument("--top_k", type=int, default=5,
                         help="Number of predictions per sample (default: 5)")
-    parser.add_argument("--data", type=str, help="Custom test data path")
-    parser.add_argument("--output", type=str, help="Output JSON file for results")
-    parser.add_argument("--track_carbon", action="store_true", help="Track carbon emissions")
-    parser.add_argument("--save_predictions", type=str, help="Path to save raw predictions JSON")
+    parser.add_argument("--data", type=str,
+                        help="Custom test data path")
+    parser.add_argument("--seed", type=int, default=42,
+                        help="Random seed (default: 42)")
+
+    parser.add_argument("--output", type=str,
+                        help="Output JSON file for results")
+    parser.add_argument("--track_carbon", action="store_true",
+                        help="Track carbon emissions")
+    parser.add_argument("--save_predictions", type=str,
+                        help="Path to save raw predictions JSON")
+
+    parser.add_argument("--list_tasks", action="store_true",
+                        help="List available tasks")
+    parser.add_argument("--list_models", action="store_true",
+                        help="List available models for a task")
+    parser.add_argument("--list_metrics", action="store_true",
+                        help="List available metrics for a task")
 
     args = parser.parse_args()
 
+    if args.list_tasks:
+        print("Available tasks:")
+        for task in TASKS:
+            print(f"  {task}")
+        return
+
+    if args.list_models:
+        if args.task not in TASKS:
+            print(f"Unknown task: {args.task}")
+            return
+        print(f"Available models for {args.task}:")
+        for model in TASKS[args.task]["models"]:
+            print(f"  {model}")
+        return
+
+    if args.list_metrics:
+        try:
+            evaluator = get_task_evaluator(args.task)
+            print(f"Available metrics for {args.task}:")
+            for m in evaluator.METRICS:
+                print(f"  {m}")
+        except ImportError as e:
+            print(f"Could not load evaluator for {args.task}: {e}")
+        return
+
     run_benchmark(
+        task_name=args.task,
         model_name=args.model,
         limit=args.limit,
         top_k=args.top_k,
@@ -256,6 +421,7 @@ def main():
         data_path=args.data,
         output_path=args.output,
         save_predictions=args.save_predictions,
+        seed=args.seed,
         verbose=True,
     )
 

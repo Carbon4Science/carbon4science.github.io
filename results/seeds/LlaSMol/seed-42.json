@@ -1,0 +1,51 @@
+{
+  "task": "Forward",
+  "model": "LlaSMol",
+  "seed": 42,
+  "num_samples": 40000,
+  "top_k": 5,
+  "model_params": 7241732096,
+  "metrics": [
+    "top_1",
+    "top_2",
+    "top_3",
+    "top_5"
+  ],
+  "accuracy": {
+    "top_1": 0.750975,
+    "top_2": 0.8294,
+    "top_3": 0.85575,
+    "top_5": 0.8786
+  },
+  "correct": {
+    "top_1": 30039,
+    "top_2": 33176,
+    "top_3": 34230,
+    "top_5": 35144
+  },
+  "carbon": {
+    "start_time": "2026-10-23T20:11:54.524159",
+    "end_time": "2026-10-24T09:33:15.292694",
+    "duration_seconds": 48080.76853466034,
+    "energy_wh": 3973.5914617615836,
+    "emissions_g_co2": 1710.8973549162997,
+    "gpu_energy_wh": 3762.8392744356775,
+    "cpu_energy_wh": 78.00287947302868,
+    "ram_energy_wh": 132.7493078528749,
+    "peak_gpu_memory_mb": 16226.3,
+    "peak_cpu_memory_mb": 10261.3,
+    "project_name": "LlaSMol_Forward_seed42_benchmark",
+    "model_name": "LlaSMol",
+    "task": "inference",
+    "hardware": {
+      "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gpu_count": 1,
+      "gpu_memory_gb": 95.5927734375,
+      "cpu_model": "Intel(R) Xeon(R) 6740P",
+      "cpu_cores": 96,
+      "ram_gb": 502.98620223999023,
+      "cuda_version": "Driver 595.84",
+      "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+    }
+  }
+}

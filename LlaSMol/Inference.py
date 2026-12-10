@@ -18,6 +18,11 @@ import re
 from typing import List, Dict, Union
 
 _ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(_ROOT_DIR))
+os.environ.setdefault(
+    'HF_HOME', os.path.join(os.path.dirname(_PROJECT_ROOT), 'apps', 'cache', 'huggingface')
+)
+_HF_CACHE_DIR = os.environ['HF_HOME']
 
 _DEFAULT_CONFIG = {
     'model_name': 'osunlp/LlaSMol-Mistral-7B',  # LoRA adapter
@@ -49,19 +54,19 @@ def _load_model():
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         print(f"[LlaSMol] Loading model... CUDA available: {torch.cuda.is_available()}", flush=True)
-        if torch.cuda.is_available():
-            print(f"[LlaSMol] GPU memory free: {torch.cuda.mem_get_info()[0]/1024**3:.1f} GB", flush=True)
+        if not torch.cuda.is_available():
+            raise RuntimeError("LlaSMol benchmark requires a CUDA GPU")
+        print(f"[LlaSMol] GPU memory free: {torch.cuda.mem_get_info()[0]/1024**3:.1f} GB", flush=True)
 
         adapter_id = _DEFAULT_CONFIG['model_path'] or _DEFAULT_CONFIG['model_name']
         base_model_id = _DEFAULT_CONFIG['base_model']
         device = _DEFAULT_CONFIG['device']
-        if not torch.cuda.is_available():
-            device = 'cpu'
-
-        dtype = torch.bfloat16 if 'cuda' in device else torch.float32
+        dtype = torch.bfloat16
 
         # Load tokenizer with LlaSMol settings (match paper's model.py)
-        _tokenizer = AutoTokenizer.from_pretrained(base_model_id)
+        _tokenizer = AutoTokenizer.from_pretrained(
+            base_model_id, cache_dir=_HF_CACHE_DIR, local_files_only=True
+        )
         _tokenizer.padding_side = 'left'
         _tokenizer.pad_token_id = 0  # <pad> token, as in paper
         _tokenizer.sep_token = '<unk>'
@@ -73,22 +78,20 @@ def _load_model():
             base_model_id,
             torch_dtype=dtype,
             device_map=device,
+            cache_dir=_HF_CACHE_DIR,
+            local_files_only=True,
         )
 
         # Apply LoRA adapter and merge weights (as in paper's inference code)
-        try:
-            from peft import PeftModel as _PeftModel
-            peft_model = _PeftModel.from_pretrained(base_model, adapter_id)
-            _model = peft_model.merge_and_unload()
-            _model.eval()
-            print(f"[LlaSMol] Model loaded + LoRA merged on {device}, dtype={dtype}", flush=True)
-        except Exception as e:
-            print(f"[LlaSMol] FATAL: Failed to load LoRA adapter: {e}", flush=True)
-            import traceback
-            traceback.print_exc()
-            _model = base_model
-            _model.eval()
-            print("[LlaSMol] WARNING: Running with base model (no LoRA)", flush=True)
+        from peft import PeftModel as _PeftModel
+        peft_model = _PeftModel.from_pretrained(
+            base_model, adapter_id,
+            cache_dir=_HF_CACHE_DIR,
+            local_files_only=True,
+        )
+        _model = peft_model.merge_and_unload()
+        _model.eval()
+        print(f"[LlaSMol] Model loaded + LoRA merged on {device}, dtype={dtype}", flush=True)
 
         _DEFAULT_CONFIG['device'] = device
     return _model, _tokenizer
@@ -96,8 +99,11 @@ def _load_model():
 
 def load_model(model_path=None, **kwargs):
     """Load model checkpoint. Called by benchmark runner."""
+    global _model, _tokenizer
     if model_path:
         _DEFAULT_CONFIG['model_path'] = model_path
+        _model = None
+        _tokenizer = None
 
 
 def _extract_smiles(text: str) -> str:
@@ -229,10 +235,7 @@ def run(smiles: Union[str, List[str]], top_k: int = 5) -> List[Dict]:
                     break
 
         except Exception as e:
-            import traceback
-            print(f"[LlaSMol] Error on '{smi[:50]}': {e}", flush=True)
-            traceback.print_exc()
-            formatted_preds = []
+            raise RuntimeError(f"LlaSMol inference failed for '{smi[:50]}'") from e
 
         results.append({
             'input': smi,

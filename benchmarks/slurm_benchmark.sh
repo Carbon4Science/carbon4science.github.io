@@ -1,56 +1,116 @@
 #!/bin/bash
-#SBATCH -J forward_benchmark
-#SBATCH -o benchmarks/logs/%x.o%j
-#SBATCH -p 5000_ada
-#SBATCH -N 1 -n 4 --mem=16G --time=72:00:00
-#SBATCH --ntasks-per-node=4
-#SBATCH --gres=gpu:5000ada:1
+#SBATCH -J benchmark            # job name (overridden by --job-name)
+#SBATCH -o %x.o%j  # output file (%x=job name, %j=jobID)
+#SBATCH -e %x.e%j
+#SBATCH -p full                 # full RTX PRO 6000 GPU
+#SBATCH -N 1                    # total number of nodes
+#SBATCH -n 1                    # one benchmark process
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32G               # enough for LlaSMol/RSGPT-style model loading
+#SBATCH --time=72:00:00         # max walltime
+#SBATCH --ntasks-per-node=1
+#SBATCH --gres=gpu:6000:1       # 1 full GPU
+
+# Usage:
+#   sbatch --job-name=Forward-all benchmarks/slurm_benchmark.sh all
+#   sbatch --job-name=MolecularTransformer benchmarks/slurm_benchmark.sh MolecularTransformer
+# Optional: BENCHMARK_SEEDS="101 102 103" sbatch ...
 
 MODEL=${1:?Usage: sbatch benchmarks/slurm_benchmark.sh MODEL_NAME [extra args...]}
 shift
-EXTRA_ARGS="$@"
+EXTRA_ARGS=("$@")
+read -r -a SEEDS <<< "${BENCHMARK_SEEDS:-42 43 44}"
+if [[ "${#SEEDS[@]}" -ne 3 ]]; then
+    echo "ERROR: BENCHMARK_SEEDS must contain exactly 3 integer seeds." >&2
+    exit 2
+fi
 
 echo "=============================================="
-echo "DATE=$(date) JOBID=$SLURM_JOBID MODEL=$MODEL"
+echo "SUBMIT_DATE           = $(date)"
+echo "SLURM_JOBID           = $SLURM_JOBID"
+echo "SLURM_JOB_NAME        = $SLURM_JOB_NAME"
+echo "SLURM_JOB_PARTITION   = $SLURM_JOB_PARTITION"
+echo "SLURM_JOB_NODELIST    = $SLURM_JOB_NODELIST"
+echo "MODEL                 = $MODEL"
+echo "SEEDS                 = ${SEEDS[*]}"
+echo "EXTRA_ARGS            = ${EXTRA_ARGS[*]}"
+echo "working directory     = $SLURM_SUBMIT_DIR"
 echo "=============================================="
 
-cd $SLURM_SUBMIT_DIR
+PROJECT_ROOT="${SLURM_SUBMIT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+cd "$PROJECT_ROOT"
 
+# Model-to-conda-env mapping
 declare -A MODEL_ENVS=(
-    ["neuralsym"]="neuralsym"
     ["MolecularTransformer"]="mol_transformer"
-    ["MEGAN"]="megan"
+    ["RSMILES_20x"]="rsmiles"
+    ["LlaSMol"]="gpt"
     ["Graph2SMILES"]="mol_transformer"
     ["Chemformer"]="chemformer"
-    ["RSMILES_20x"]="rsmiles"
-    ["LlaSMol"]="llasmol"
-    ["WLDN"]="wldn"
+    ["LocalTransform"]="rdenv"
+    ["MEGAN"]="megan2"
+    ["neuralsym"]="neuralsym"
 )
 
-ENV_NAME=${MODEL_ENVS[$MODEL]}
-if [ -z "$ENV_NAME" ]; then
-    echo "ERROR: Unknown model '$MODEL'. Known: ${!MODEL_ENVS[@]}"
+ALL_MODELS=(MolecularTransformer Graph2SMILES Chemformer RSMILES_20x LlaSMol LocalTransform MEGAN neuralsym)
+if [[ "$MODEL" == "all" ]]; then
+    MODELS_TO_RUN=("${ALL_MODELS[@]}")
+elif [[ -n "${MODEL_ENVS[$MODEL]:-}" ]]; then
+    MODELS_TO_RUN=("$MODEL")
+else
+    echo "ERROR: Unknown model '$MODEL'. Known models: ${ALL_MODELS[*]} all" >&2
     exit 1
 fi
 
-N=40029
-OUTPUT="results/${MODEL,,}_${N}.json"
-PREDICTIONS="results/${MODEL,,}_${N}_predictions.json"
+# Activate conda
+CONDA_SH=${CONDA_SH:-"$PROJECT_ROOT/../apps/miniconda3/etc/profile.d/conda.sh"}
+export CONDA_ENVS_PATH=${CONDA_ENVS_PATH:-"$PROJECT_ROOT/../apps/miniconda3/envs"}
+export CONDA_PKGS_DIRS=${CONDA_PKGS_DIRS:-"$PROJECT_ROOT/../apps/miniconda3/pkgs"}
+if [[ ! -r "$CONDA_SH" ]]; then
+    echo "ERROR: Conda initialization script not found: $CONDA_SH" >&2
+    exit 1
+fi
+source "$CONDA_SH"
+module load cuda/12.8.1
+BASE_LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-}
+BASE_PYTHONPATH=${PYTHONPATH:-}
 
-source /home/hakcile/apps/miniconda3/etc/profile.d/conda.sh
-conda activate "$ENV_NAME"
+unset CODECARBON_TRACKER_PATH CODECARBON_HELPER_PYTHON CODECARBON_HELPER_SCRIPT \
+    CODECARBON_COUNTRY_ISO_CODE
 
-if [ "$MODEL" = "Chemformer" ]; then
-    export PYTHONPATH="$(pwd)/Chemformer:$PYTHONPATH"
+run_model() {
+    local current_model="$1" env_name="${MODEL_ENVS[$1]}"
+    local output_dir="results/benchmark_runs/$current_model"
+    local seed output predictions
+    local result_files=()
+    conda activate "$env_name"
+    export LD_LIBRARY_PATH="$CONDA_PREFIX/lib:$BASE_LD_LIBRARY_PATH"
+    export PYTHONPATH="$BASE_PYTHONPATH"
+    export DGLBACKEND=${DGLBACKEND:-pytorch}
+    if [[ "$current_model" == "Chemformer" ]]; then
+        export PYTHONPATH="$PROJECT_ROOT/Chemformer${PYTHONPATH:+:$PYTHONPATH}"
+    fi
+    mkdir -p "$output_dir"
+    echo "Starting $current_model at $(date) (env: $env_name)"
+    python -c 'import torch; assert torch.cuda.is_available(), "CUDA unavailable"; print("CUDA:", torch.cuda.get_device_name(0))'
+    python -c 'import codecarbon; print("CodeCarbon:", codecarbon.__version__)'
+    for seed in "${SEEDS[@]}"; do
+        [[ "$seed" =~ ^-?[0-9]+$ ]] || { echo "ERROR: Invalid seed: $seed" >&2; return 2; }
+        output="$output_dir/seed-${seed}.json"
+        predictions="$output_dir/seed-${seed}_predictions.json"
+        PYTHONUNBUFFERED=1 python benchmarks/run_benchmark.py --model "$current_model" --seed "$seed" --track_carbon --output "$output" --save_predictions "$predictions" "${EXTRA_ARGS[@]}" || return 1
+        result_files+=("$output")
+    done
+    python "$PROJECT_ROOT/shared/aggregate_benchmark_results.py" --output "$output_dir/summary.json" "${result_files[@]}"
+}
+
+failures=()
+for current_model in "${MODELS_TO_RUN[@]}"; do
+    run_model "$current_model" || failures+=("$current_model")
+done
+if ((${#failures[@]})); then
+    echo "FAILED models: ${failures[*]}" >&2
+    exit 1
 fi
 
-mkdir -p benchmarks/logs results
-
-echo "Starting: $(date) env=$ENV_NAME output=$OUTPUT"
-
-PYTHONUNBUFFERED=1 python benchmarks/run_benchmark.py \
-    --model "$MODEL" --track_carbon \
-    --output "$OUTPUT" --save_predictions "$PREDICTIONS" \
-    $EXTRA_ARGS
-
-echo "Done: $(date)"
+echo "Closing Time is $(date)"

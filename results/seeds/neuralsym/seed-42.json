@@ -1,0 +1,51 @@
+{
+  "task": "Forward",
+  "model": "neuralsym",
+  "seed": 42,
+  "num_samples": 40000,
+  "top_k": 5,
+  "model_params": 98116147,
+  "metrics": [
+    "top_1",
+    "top_2",
+    "top_3",
+    "top_5"
+  ],
+  "accuracy": {
+    "top_1": 0.498725,
+    "top_2": 0.5084,
+    "top_3": 0.508925,
+    "top_5": 0.508975
+  },
+  "correct": {
+    "top_1": 19949,
+    "top_2": 20336,
+    "top_3": 20357,
+    "top_5": 20359
+  },
+  "carbon": {
+    "start_time": "2026-08-28T10:14:32.824236",
+    "end_time": "2026-08-28T10:32:35.373228",
+    "duration_seconds": 1082.5489919185638,
+    "energy_wh": 32.009984983583394,
+    "emissions_g_co2": 13.782443204426553,
+    "gpu_energy_wh": 27.297324615624063,
+    "cpu_energy_wh": 1.7315239952376797,
+    "ram_energy_wh": 2.98113637272165,
+    "peak_gpu_memory_mb": 1507.5,
+    "peak_cpu_memory_mb": 1372.5,
+    "project_name": "neuralsym_Forward_seed42_benchmark",
+    "model_name": "neuralsym",
+    "task": "inference",
+    "hardware": {
+      "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gpu_count": 1,
+      "gpu_memory_gb": 95.5927734375,
+      "cpu_model": "Intel(R) Xeon(R) 6740P",
+      "cpu_cores": 96,
+      "ram_gb": 502.98620986938477,
+      "cuda_version": "Driver 595.84",
+      "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+    }
+  }
+}

@@ -10,14 +10,10 @@ import sys
 from typing import List, Dict, Union
 
 _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
-_REPO_ROOT = os.path.dirname(os.path.dirname(_THIS_DIR))
-_CHEMFORMER_DIR = os.path.join(_REPO_ROOT, "Retro", "Chemformer")
+_CHEMFORMER_REPO = os.path.join(_THIS_DIR, "repo")
 
-_DEFAULT_CHECKPOINT = os.path.join(
-    _THIS_DIR, "tb_logs", "forward_prediction", "version_0",
-    "checkpoints", "epoch=17-step=28763.ckpt"
-)
-_DEFAULT_VOCAB = os.path.join(_CHEMFORMER_DIR, "bart_vocab_downstream.json")
+_DEFAULT_CHECKPOINT = os.path.join(_THIS_DIR, "model", "uspto_mixed_last_v2.ckpt")
+_DEFAULT_VOCAB = os.path.join(_CHEMFORMER_REPO, "bart_vocab_downstream.json")
 
 _chemformer_instance = None
 
@@ -25,13 +21,17 @@ _chemformer_instance = None
 def load_model(model_path: str = None, vocabulary_path: str = None, **kwargs):
     global _chemformer_instance
 
-    if _CHEMFORMER_DIR not in sys.path:
-        sys.path.insert(0, _CHEMFORMER_DIR)
+    if _CHEMFORMER_REPO not in sys.path:
+        sys.path.insert(0, _CHEMFORMER_REPO)
 
     import omegaconf as oc
+    import torch
     from molbart.models import Chemformer
     from molbart.data import SynthesisDataModule
     import molbart.utils.data_utils as util
+
+    if not torch.cuda.is_available():
+        raise RuntimeError("Chemformer benchmark requires a CUDA GPU")
 
     config = oc.OmegaConf.create({
         "model_path": model_path or _DEFAULT_CHECKPOINT,
@@ -48,8 +48,23 @@ def load_model(model_path: str = None, vocabulary_path: str = None, **kwargs):
         "datamodule": None,
     })
 
+    # PyTorch 2.6+ defaults to weights_only=True, while this official 2021
+    # Lightning checkpoint contains callback metadata. Limit the compatibility
+    # override to this trusted checkpoint load and restore torch.load at once.
+    original_torch_load = torch.load
+
+    def legacy_checkpoint_load(*args, **load_kwargs):
+        load_kwargs.setdefault("weights_only", False)
+        return original_torch_load(*args, **load_kwargs)
+
+    torch.load = legacy_checkpoint_load
+    try:
+        chemformer = Chemformer(config)
+    finally:
+        torch.load = original_torch_load
+
     _chemformer_instance = {
-        "chemformer": Chemformer(config),
+        "chemformer": chemformer,
         "util": util,
         "SynthesisDataModule": SynthesisDataModule,
     }
@@ -93,6 +108,8 @@ def run(input_data: Union[str, List[str]], top_k: int = 5) -> List[Dict]:
         dataset_path="",
     )
     datamodule.setup()
+    # Each call contains one/few inputs; avoid spawning workers on every call.
+    datamodule._num_workers = 0
 
     predictions, log_lhs, original_smiles = chemformer.predict(
         dataloader=datamodule.full_dataloader()

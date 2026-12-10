@@ -17,8 +17,9 @@ _ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 _REPO_DIR = os.path.join(_ROOT_DIR, 'repo')
 
 _DEFAULT_CONFIG = {
-    'save_path': os.path.join(_REPO_DIR, 'models', 'uspto_mit_mix'),
+    'save_path': os.path.join(_REPO_DIR, 'models', 'uspto_mit'),
     'beam_size': 10,
+    'beam_batch_size': 10,  # Active candidate paths, independent of reaction batch size
     'max_gen_steps': 16,
     'n_max_atoms': 200,
     'device': 'cuda:0',
@@ -137,7 +138,7 @@ def run(smiles: Union[str, List[str]], top_k: int = 5) -> List[Dict]:
                 beam_results = beam_search(
                     [model], [mol], rdkit_cache=rdkit_cache,
                     max_steps=_DEFAULT_CONFIG['max_gen_steps'],
-                    beam_size=beam_size, batch_size=1,
+                    beam_size=beam_size, batch_size=_DEFAULT_CONFIG['beam_batch_size'],
                     base_action_masks=_base_action_masks,
                     max_atoms=_DEFAULT_CONFIG['n_max_atoms'],
                     action_vocab=_action_vocab,

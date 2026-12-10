@@ -6,10 +6,13 @@ neuralsym:
 
 MolecularTransformer:
   env: mol_transformer
+  checkpoint: MolecularTransformer/checkpoint/MIT_mixed_augm_model_average_20.pt
+  checkpoint_url: https://ibm.box.com/v/MolecularTransformerModels
   gpu_memory_mb: 4000
 
 MEGAN:
-  env: megan
+  env: megan2
+  checkpoint: MEGAN/repo/models/uspto_mit
   gpu_memory_mb: 4000
 
 Graph2SMILES:
@@ -19,17 +22,19 @@ Graph2SMILES:
 
 Chemformer:
   env: chemformer
+  checkpoint: Chemformer/model/uspto_mixed_last_v2.ckpt
+  checkpoint_url: https://az.box.com/s/7eci3nd9vy0xplqniitpk02rbg9q2zcq
+  vocabulary: Chemformer/repo/bart_vocab_downstream.json
   gpu_memory_mb: 6000
 
 RSMILES_20x:
   env: rsmiles
+  checkpoint: RSMILES/checkpoint/model.pt
+  checkpoint_url: https://drive.google.com/drive/folders/1c15h6TNU6MSNXzqB6dQVMWOs2Aae8hs6
   augmentation_factor: 20
   gpu_memory_mb: 4000
 
 LlaSMol:
-  env: llasmol
+  env: gpt
+  checkpoint: osunlp/LlaSMol-Mistral-7B
   gpu_memory_mb: 18000
-
-WLDN:
-  env: wldn
-  gpu_memory_mb: 4000

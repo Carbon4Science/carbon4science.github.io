@@ -16,23 +16,11 @@ Forward reaction prediction: Given reactant molecules, predict the product(s) of
 - **USPTO-MIT** (USPTO-480K): 40,000 test reactions
 - Location: `data/test.csv`
 
-## Models
-
-| Model | Year | Venue | Architecture | Params | Environment |
-|-------|------|-------|-------------|--------|-------------|
-| neuralsym | 2017 | Chem. Eur. J. | MLP (template) | 98.1M | `neuralsym` |
-| MolecularTransformer | 2019 | ACS Cent. Sci. | Transformer (seq2seq) | 11.7M | `mol_transformer` |
-| MEGAN | 2021 | JCIM | Graph Edit Network | 9.9M | `megan` |
-| Graph2SMILES | 2022 | JCIM | DGCN + Transformer | 18.0M | `mol_transformer` |
-| Chemformer | 2022 | ML:ST | BART Transformer | 44.7M | `chemformer` |
-| RSMILES_20x | 2022 | Chem. Sci. | Transformer (seq2seq) | 44.6M | `rsmiles` |
-| LlaSMol | 2024 | COLM | LLM (Mistral-7B + LoRA) | ~7.2B | `llasmol` |
-
 ## Manuscript results (261111)
 
 40,000 USPTO-MIT reactions. Mean across seeds 42, 43 and 44. Hardware: RTX PRO 6000 Blackwell Server Edition (96 GB), Xeon 6740P. Energy includes GPU, CPU and RAM. CSV time is in seconds and recorded carbon is in g CO₂e. For manuscript carbon scenarios convert Wh at 0.45855 g CO₂e/Wh.
 
-[performance_forward.csv](results/261111/performance_forward.csv)
+[performance_forward.csv](results/performance_forward.csv)
 
 | Model | top 1 (%) | top 3 (%) | top 5 (%) | Energy (Wh) | Time (s) |
 |---|---:|---:|---:|---:|---:|
@@ -45,8 +33,25 @@ Forward reaction prediction: Given reactant molecules, predict the product(s) of
 | neuralsym | 49.87 | 50.89 | 50.90 | 32.03 | 1,083.46 |
 | RSMILES_20x | 89.37 | 94.75 | 95.77 | 883.66 | 18,506.67 |
 
-## Adding a New Model
+## Reproduction
 
-1. Create `<YourModel>/Inference.py` with the uniform `run()` interface
-2. Create `<YourModel>/environment.yml` with your conda env spec
-3. Open a PR to the `Forward` branch
+The [seed-level results](results/seeds/) contain the accuracy and energy records underlying the manuscript CSV. The full run uses seeds 42, 43 and 44 at one reaction per inference. LlaSMol uses the supplied Kekulé test inputs by default. The manuscript reports sample standard deviations across seeds.
+
+1. From the branch root, run `bash benchmarks/prepare_sources.sh` to fetch the pinned upstream inference code and apply the benchmark changes. See [checkpoint requirements](CHECKPOINTS.md) for model files to supply.
+2. Use `bash benchmarks/setup_envs.sh` for the model environments. The cluster launchers assume CUDA modules and a Miniconda installation. Installations on a different machine may require local environment adjustments.
+3. Run a model with `bash benchmarks/run.sh --model LlaSMol` or run the eight models with `--model all`. Outputs are written under `results/benchmark_runs/`.
+
+**Locally trained checkpoints.** After step 1, download the weights for the models you want to run and place them at these paths.
+
+| Download | Destination from branch root |
+|---|---|
+| [NeuralSym](https://github.com/Carbon4Science/carbon4science.github.io/releases/download/checkpoints-261111/forward_depth0_dim300_lr1e3_stop2_fac30_pat1.pth.tar) | `neuralsym/checkpoint/forward_depth0_dim300_lr1e3_stop2_fac30_pat1.pth.tar` |
+| [MEGAN](https://github.com/Carbon4Science/carbon4science.github.io/releases/download/checkpoints-261111/model_best.pt) | `MEGAN/repo/models/uspto_mit/model_best.pt` |
+
+The [batch sensitivity results](results/batch_sensitivity/) report per-run values, model averages and paired energy ratios for the 128-reaction subset. In the selected model environment run, for example:
+
+```bash
+python -m shared.run_batch_benchmark --domain Forward --model LlaSMol --samples 128 --subset-seed 2026 --seed 42 --repeats 3 --batch-sizes 1 2 4 8
+```
+
+The [GPU power comparison](results/gpu_energy_comparison.json) used 250 Forward reactions. Reproduce with `python -m benchmarks.compare_gpu_energy` in the RSMILES environment.

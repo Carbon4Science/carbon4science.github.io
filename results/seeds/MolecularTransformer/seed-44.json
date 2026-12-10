@@ -1,0 +1,51 @@
+{
+  "task": "Forward",
+  "model": "MolecularTransformer",
+  "seed": 44,
+  "num_samples": 40000,
+  "top_k": 5,
+  "model_params": null,
+  "metrics": [
+    "top_1",
+    "top_2",
+    "top_3",
+    "top_5"
+  ],
+  "accuracy": {
+    "top_1": 0.868575,
+    "top_2": 0.905475,
+    "top_3": 0.91655,
+    "top_5": 0.9242
+  },
+  "correct": {
+    "top_1": 34743,
+    "top_2": 36219,
+    "top_3": 36662,
+    "top_5": 36968
+  },
+  "carbon": {
+    "start_time": "2026-08-19T13:53:25.083743",
+    "end_time": "2026-08-19T15:45:54.597697",
+    "duration_seconds": 6749.513953924179,
+    "energy_wh": 221.5932148277483,
+    "emissions_g_co2": 95.41072572873912,
+    "gpu_energy_wh": 192.0413216884853,
+    "cpu_energy_wh": 10.971889676981826,
+    "ram_energy_wh": 18.580003462281045,
+    "peak_gpu_memory_mb": 172.1,
+    "peak_cpu_memory_mb": 1538.9,
+    "project_name": "MolecularTransformer_Forward_seed44_benchmark",
+    "model_name": "MolecularTransformer",
+    "task": "inference",
+    "hardware": {
+      "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gpu_count": 1,
+      "gpu_memory_gb": 95.5927734375,
+      "cpu_model": "Intel(R) Xeon(R) 6740P",
+      "cpu_cores": 96,
+      "ram_gb": 502.98620986938477,
+      "cuda_version": "Driver 595.84",
+      "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+    }
+  }
+}

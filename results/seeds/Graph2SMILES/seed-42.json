@@ -1,0 +1,51 @@
+{
+  "task": "Forward",
+  "model": "Graph2SMILES",
+  "seed": 42,
+  "num_samples": 40000,
+  "top_k": 5,
+  "model_params": 17984882,
+  "metrics": [
+    "top_1",
+    "top_2",
+    "top_3",
+    "top_5"
+  ],
+  "accuracy": {
+    "top_1": 0.884575,
+    "top_2": 0.896275,
+    "top_3": 0.897675,
+    "top_5": 0.898525
+  },
+  "correct": {
+    "top_1": 35383,
+    "top_2": 35851,
+    "top_3": 35907,
+    "top_5": 35941
+  },
+  "carbon": {
+    "start_time": "2026-08-19T15:46:25.561446",
+    "end_time": "2026-08-19T17:45:36.455313",
+    "duration_seconds": 7150.893867015839,
+    "energy_wh": 229.4349286644479,
+    "emissions_g_co2": 98.78710893026536,
+    "gpu_energy_wh": 198.11116265547213,
+    "cpu_energy_wh": 11.607847791860621,
+    "ram_energy_wh": 19.71591821711496,
+    "peak_gpu_memory_mb": 145.8,
+    "peak_cpu_memory_mb": 1666.9,
+    "project_name": "Graph2SMILES_Forward_seed42_benchmark",
+    "model_name": "Graph2SMILES",
+    "task": "inference",
+    "hardware": {
+      "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gpu_count": 1,
+      "gpu_memory_gb": 95.5927734375,
+      "cpu_model": "Intel(R) Xeon(R) 6740P",
+      "cpu_cores": 96,
+      "ram_gb": 502.98620986938477,
+      "cuda_version": "Driver 595.84",
+      "platform": "Linux-5.14.0-687.10.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34"
+    }
+  }
+}
