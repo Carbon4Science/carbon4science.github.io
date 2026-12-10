@@ -28,42 +28,22 @@ Forward reaction prediction: Given reactant molecules, predict the product(s) of
 | RSMILES_20x | 2022 | Chem. Sci. | Transformer (seq2seq) | 44.6M | `rsmiles` |
 | LlaSMol | 2024 | COLM | LLM (Mistral-7B + LoRA) | ~7.2B | `llasmol` |
 
-## Results
+## Manuscript results (261111)
 
-Full USPTO-MIT test set (40,000 samples, top_k=5). All models run on the same hardware.
+40,000 USPTO-MIT reactions. Mean across seeds 42, 43 and 44. Hardware: RTX PRO 6000 Blackwell Server Edition (96 GB), Xeon 6740P. Energy includes GPU, CPU and RAM. CSV time is in seconds and recorded carbon is in g CO₂e. For manuscript carbon scenarios convert Wh at 0.45855 g CO₂e/Wh.
 
-*Hardware: NVIDIA RTX 5000 Ada (32GB), Intel Xeon Platinum 8558 (192 cores), 503 GB RAM*
+[performance_forward.csv](results/261111/performance_forward.csv)
 
-### Accuracy (Top-k Exact Match)
-
-| Model | Top-1 | Top-2 | Top-3 | Top-5 |
-|-------|-------|-------|-------|-------|
-| **RSMILES_20x** | **89.4%** | **93.6%** | **94.7%** | **95.8%** |
-| Graph2SMILES | 88.5% | 89.6% | 89.8% | 89.9% |
-| MolecularTransformer | 86.8% | 90.5% | 91.7% | 92.4% |
-| Chemformer | 84.9% | 90.4% | 91.9% | 93.0% |
-| MEGAN | 80.1% | 85.0% | 86.4% | 87.1% |
-| neuralsym | 49.5% | 50.6% | 50.6% | 50.6% |
-| LlaSMol | 3.8% | 5.1% | 5.9% | 7.1% |
-
-### Carbon Efficiency
-
-| Model | Duration (s) | Speed (s/rxn) | Energy (Wh) | CO2 (g) | CO2 Intensity (g/s) |
-|-------|-------------|---------------|-------------|---------|---------------------|
-| neuralsym | 2,732 | 0.07 | 109.7 | 43.9 | 0.0161 |
-| MEGAN | 6,657 | 0.17 | 213.3 | 85.3 | 0.0128 |
-| Graph2SMILES | 7,940 | 0.20 | 628.2 | 287.8 | 0.0362 |
-| MolecularTransformer | 12,317 | 0.31 | 899.9 | 360.0 | 0.0292 |
-| Chemformer | 45,288 | 1.13 | 1,449.9 | 580.0 | 0.0128 |
-| RSMILES_20x | 46,209 | 1.16 | 1,536.8 | 614.7 | 0.0133 |
-| LlaSMol | 104,960 | 2.62 | 3,534.6 | 1,413.8 | 0.0135 |
-
-### Key Observations
-
-- **Best accuracy**: RSMILES_20x (89.4% top-1) — but at 615 g CO2 with 20x test-time augmentation
-- **Best accuracy-efficiency tradeoff**: Graph2SMILES (88.5% top-1 at 288 g CO2) — near-SOTA at half the carbon of RSMILES
-- **Template-based ceiling**: neuralsym is fastest (0.07 s/rxn) but limited by template coverage (49.5% top-1)
-- **LLM out-of-distribution**: LlaSMol (7B params) achieves only 3.8% on USPTO-MIT — highest carbon cost for lowest accuracy
+| Model | top 1 (%) | top 3 (%) | top 5 (%) | Energy (Wh) | Time (s) |
+|---|---:|---:|---:|---:|---:|
+| Chemformer | 89.10 | 91.61 | 91.88 | 1,016.00 | 27,248.66 |
+| Graph2SMILES | 88.46 | 89.77 | 89.85 | 249.72 | 7,838.84 |
+| LlaSMol | 75.10 | 85.58 | 87.86 | 4,062.00 | 49,135.84 |
+| LocalTransform | 87.33 | 92.06 | 92.95 | 203.29 | 6,976.20 |
+| MEGAN | 78.79 | 85.67 | 86.45 | 37.19 | 1,030.76 |
+| MolecularTransformer | 86.86 | 91.66 | 92.42 | 229.79 | 7,023.88 |
+| neuralsym | 49.87 | 50.89 | 50.90 | 32.03 | 1,083.46 |
+| RSMILES_20x | 89.37 | 94.75 | 95.77 | 883.66 | 18,506.67 |
 
 ## Adding a New Model
 
