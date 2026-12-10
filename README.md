@@ -33,43 +33,22 @@ Retrosynthesis prediction: Given a target product molecule, predict the reactant
 | RSGPT       | 2025 | Nat. Commun.  | LLaMA-1B (GPT)            | ~1.6B  | `gpt`         |
 
 
-## Results
+## Manuscript results (261111)
 
-Full USPTO-50K test set (~5,007 samples, top_k=50). All models run on the same hardware.
+5,007 USPTO-50K reactions. Mean across seeds 42, 43 and 44. Hardware: RTX PRO 6000 Blackwell Server Edition (96 GB), Xeon 6740P. Energy includes GPU, CPU and RAM. CSV time is in seconds and recorded carbon is in g CO₂e. For manuscript carbon scenarios convert Wh at 0.45855 g CO₂e/Wh.
 
-*Hardware: NVIDIA RTX 5000 Ada (32GB), Intel Xeon Platinum 8558 (192 cores), 503 GB RAM*
+[performance_retro.csv](results/261111/performance_retro.csv)
 
-### Accuracy (Top-k Exact Match)
-
-
-| Model       | Top-1     | Top-5     | Top-10    | Top-50    |
-| ----------- | --------- | --------- | --------- | --------- |
-| **RSGPT**   | **76.0%** | **94.5%** | **96.6%** | **97.8%** |
-| MEGAN       | 62.9%     | 83.4%     | 87.0%     | 90.1%     |
-| RSMILES_20x | 55.3%     | 84.8%     | 89.6%     | 93.0%     |
-| Chemformer  | 53.6%     | 62.0%     | 62.7%     | 64.0%     |
-| LocalRetro  | 52.8%     | 84.8%     | 91.5%     | 97.3%     |
-| RSMILES_1x  | 49.3%     | 77.8%     | 83.5%     | 83.5%     |
-| neuralsym   | 43.0%     | 67.9%     | 73.4%     | 75.1%     |
-| RetroBridge | 22.1%     | 39.4%     | 44.9%     | 52.8%     |
-| LlaSMol     | 2.1%      | 4.2%      | 5.0%      | 5.0%      |
-
-
-### Carbon Efficiency
-
-
-| Model       | Duration (s) | Speed (s/mol) | Energy (Wh) | CO2 (g) | CO2 Intensity (g/s) |
-| ----------- | ------------ | ------------- | ----------- | ------- | ------------------- |
-| neuralsym   | 1,283        | 0.26          | 87.6        | 35.0    | 0.0273              |
-| LocalRetro  | 2,316        | 0.46          | 155.6       | 62.2    | 0.0269              |
-| MEGAN       | 2,951        | 0.59          | 129.3       | 51.7    | 0.0175              |
-| RSMILES_1x  | 3,197        | 0.64          | 349.3       | 139.7   | 0.0437              |
-| LlaSMol     | 39,119       | 7.81          | 3,463.5     | 1,385.4 | 0.0354              |
-| RSMILES_20x | 44,092       | 8.81          | 2,709.6     | 1,083.8 | 0.0246              |
-| RSGPT       | 79,024       | 15.78         | 6,279.3     | 2,511.7 | 0.0318              |
-| Chemformer  | 84,990       | 16.99         | 6,424.7     | 2,569.9 | 0.0302              |
-| RetroBridge | 157,706      | 31.50         | 9,383.1     | 4,040.1 | 0.0256              |
-
+| Model | top 1 (%) | top 5 (%) | top 10 (%) | top 50 (%) | Energy (Wh) | Time (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| Chemformer | 88.14 | 90.35 | 90.51 | 90.83 | 1,490.55 | 39,494.63 |
+| LlaSMol | 48.21 | 74.14 | 80.51 | 87.98 | 4,195.58 | 37,384.64 |
+| LocalRetro | 52.51 | 84.02 | 90.09 | 94.61 | 16.12 | 544.14 |
+| MEGAN | 62.87 | 83.36 | 87.04 | 90.09 | 23.82 | 681.30 |
+| neuralsym | 43.04 | 67.92 | 73.42 | 75.07 | 21.15 | 728.71 |
+| RetroBridge | 22.41 | 39.84 | 45.08 | 52.57 | 7,648.33 | 173,169.11 |
+| RSGPT | 75.91 | 94.53 | 96.62 | 97.80 | 5,071.16 | 59,159.35 |
+| RSMILES_20x | 55.50 | 84.80 | 89.61 | 93.14 | 91.25 | 2,295.20 |
 
 ## Adding a New Model
 
