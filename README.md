@@ -1,3 +1,9 @@
+# MLIP benchmarks
+
+[261111 manuscript results, model scores and seed-level energy](MLIP/README.md#manuscript-results-261111)
+
+## Earlier results
+
 # The Carbon Cost of Generative AI for Science
 
 ## Metrics for CPS
